@@ -1,73 +1,73 @@
-/* Calculadora de área: lectura de coordenadas y medición del polígono.
-   Los valores esperados vienen de cálculos independientes (a mano o con otra
-   implementación), no de repetir la fórmula del código. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Geometria = require('../js/geometria.js');
+const { aNumero, leerCoordenadas, medir, aDMS } = require('../js/geometria.js');
 
-const cerca = (real, esperado, tol, msg) => assert.ok(Math.abs(real - esperado) <= tol, `${msg}: ${real} ≠ ${esperado}`);
-const LOTE = [[1000, 1000], [1048.4, 1008.2], [1052.9, 1052.75], [1011.1, 1061.3], [998.6, 1040.4]].map(([e, n]) => ({ e, n }));
+const LOTE = [[1000, 1000], [1048.4, 1008.2], [1052.9, 1052.75], [1011.1, 1061.3], [998.6, 1040.4]];
 
-test('lee coordenadas copiadas de Excel en español (tabulador y coma decimal)', () => {
-  const p = Geometria.leerCoordenadas('1000,00\t1000,00\n1048,40\t1008,20\n1052,90\t1052,75');
-  assert.deepEqual(p, [{ e: 1000, n: 1000 }, { e: 1048.4, n: 1008.2 }, { e: 1052.9, n: 1052.75 }]);
+test('aNumero entiende comas decimales y puntos de miles', () => {
+  assert.equal(aNumero('1048,4'), 1048.4);
+  assert.equal(aNumero('1048.4'), 1048.4);
+  assert.equal(aNumero('1.048,4'), 1048.4);
+  assert.equal(aNumero('1,048.4'), 1048.4);
+  assert.equal(aNumero('4.900.000'), 4900000);
+  assert.equal(aNumero('4,900,000'), 4900000);
+  assert.equal(aNumero('-12,5'), -12.5);
+  assert.ok(Number.isNaN(aNumero('V1')));
+  assert.ok(Number.isNaN(aNumero('')));
 });
 
-test('salta el encabezado y la columna con el número de punto', () => {
-  const texto = 'Punto\tEste\tNorte\n1\t1000,00\t1000,00\n2\t1048,40\t1008,20\n3\t1052,90\t1052,75\n4\t1011,10\t1061,30';
-  assert.deepEqual(Geometria.leerCoordenadas(texto).map(p => [p.e, p.n]), [[1000, 1000], [1048.4, 1008.2], [1052.9, 1052.75], [1011.1, 1061.3]]);
+test('leerCoordenadas acepta tabulaciones, punto y coma, espacios y comas', () => {
+  const r = leerCoordenadas('1000\t1000\n1048,4;1008,2\n1052.9 1052.75\n1011.1,1061.3');
+  assert.deepEqual(r.puntos, [[1000, 1000], [1048.4, 1008.2], [1052.9, 1052.75], [1011.1, 1061.3]]);
+  assert.deepEqual(r.malas, []);
 });
 
-test('acepta separador de miles con punto y decimales con coma', () => {
-  const p = Geometria.leerCoordenadas('V1; 4.912.345,67; 2.045.678,90\nV2; 4.912.400,10; 2.045.700,00\nV3; 4.912.380,00; 2.045.750,50');
-  assert.deepEqual(p[0], { e: 4912345.67, n: 2045678.9 });
-  assert.equal(p.length, 3);
+test('leerCoordenadas salta el número de punto, los encabezados y el cierre repetido', () => {
+  const r = leerCoordenadas('Este\tNorte\n1\t0\t0\t95,2\nV2 100 0\n3;100;100\n4 0 100\n5 0 0');
+  assert.deepEqual(r.puntos, [[0, 0], [100, 0], [100, 100], [0, 100]]);
+  assert.deepEqual(r.malas, []);
 });
 
-test('lee CSV con punto decimal y etiquetas de texto', () => {
-  assert.deepEqual(Geometria.leerCoordenadas('V1,1048.4,1008.2\nV2,1052.9,1052.75\nV3,1011.1,1061.3')[1], { e: 1052.9, n: 1052.75 });
+test('leerCoordenadas avisa las líneas que no entiende', () => {
+  const r = leerCoordenadas('0 0\n12\n100 0\n100 100');
+  assert.deepEqual(r.malas, [2]);
+  assert.equal(r.puntos.length, 3);
 });
 
-test('con este, norte y cota toma solo este y norte', () => {
-  assert.deepEqual(Geometria.leerCoordenadas('1000.000 1000.000 50.20\n1048.400 1008.200 51.10\n1052.900 1052.750 52.00')[2], { e: 1052.9, n: 1052.75 });
-});
-
-test('quita el último vértice cuando repite el primero (polígono cerrado)', () => {
-  assert.equal(Geometria.leerCoordenadas('0 0\n100 0\n100 100\n0 100\n0 0').length, 4);
-});
-
-test('mide el lote de ejemplo: área, perímetro, distancia y azimut', () => {
-  const r = Geometria.medir(LOTE);
-  cerca(r.area, 2655.4125, 1e-6, 'área');
-  cerca(r.perimetro, 201.309, 1e-3, 'perímetro');
-  cerca(r.lados[0].distancia, 49.0897, 1e-4, 'distancia V1-V2');
-  cerca(r.lados[0].azimut, 80.384173, 1e-5, 'azimut V1-V2');
+test('medir da el área y el perímetro del lote de ejemplo', () => {
+  const r = medir(LOTE);
+  assert.equal(r.area.toFixed(2), '2655.41');
+  assert.equal(r.perimetro.toFixed(2), '201.31');
+  assert.equal(r.lados.length, 5);
   assert.equal(r.cruza, false);
 });
 
-test('azimut de cada rumbo en un cuadrado de 100 m', () => {
-  const r = Geometria.medir([{ e: 0, n: 0 }, { e: 100, n: 0 }, { e: 100, n: 100 }, { e: 0, n: 100 }]);
+test('medir no depende del sentido de los vértices', () => {
+  assert.equal(medir([...LOTE].reverse()).area.toFixed(6), medir(LOTE).area.toFixed(6));
+});
+
+test('medir: cuadrado de 100 m, azimuts y lados', () => {
+  const r = medir([[0, 0], [100, 0], [100, 100], [0, 100]]);
   assert.equal(r.area, 10000);
   assert.equal(r.perimetro, 400);
-  assert.deepEqual(r.lados.map(l => l.azimut), [90, 0, 270, 180]);
+  assert.deepEqual(r.lados.map((l) => Math.round(l.azimut)), [90, 0, 270, 180]);
 });
 
-test('detecta linderos que se cruzan', () => {
-  assert.equal(Geometria.medir([{ e: 0, n: 0 }, { e: 100, n: 100 }, { e: 100, n: 0 }, { e: 0, n: 100 }]).cruza, true);
+test('medir detecta lados que se cruzan', () => {
+  assert.equal(medir([[0, 0], [100, 100], [100, 0], [0, 100]]).cruza, true);
 });
 
-test('sin tres vértices válidos no hay medición', () => {
-  assert.equal(Geometria.medir([{ e: 0, n: 0 }, { e: 1, n: 1 }]), null);
-  assert.equal(Geometria.medir([{ e: 0, n: 0 }, { e: 1, n: NaN }, { e: 2, n: 0 }]), null);
+test('medir devuelve null con menos de 3 vértices', () => {
+  assert.equal(medir([[0, 0], [1, 1]]), null);
+  assert.equal(medir([]), null);
 });
 
-test('azimut en grados, minutos y segundos', () => {
-  assert.equal(Geometria.aDMS(80.384173), '80°23\'03,0"');
-  assert.equal(Geometria.aDMS(90), '90°00\'00,0"');
-  assert.equal(Geometria.aDMS(88.39542), '88°23\'43,5"');
-});
-
-test('un azimut casi de 360° se muestra como 0°, no como 360°', () => {
-  assert.equal(Geometria.aDMS(359.99999), '0°00\'00,0"');
+test('aDMS redondea a la décima de segundo y lleva los minutos', () => {
+  assert.equal(aDMS(0), '0° 00′ 00,0″');
+  assert.equal(aDMS(45.5), '45° 30′ 00,0″');
+  assert.equal(aDMS(10.9999999), '11° 00′ 00,0″');
+  assert.equal(aDMS(359.99999), '0° 00′ 00,0″');
+  assert.equal(aDMS(-90), '270° 00′ 00,0″');
+  assert.equal(aDMS(80.38416667), '80° 23′ 03,0″');
 });

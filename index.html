@@ -1,468 +1,472 @@
-<!DOCTYPE html>
-<html lang="es-CO" data-theme="dark" data-motion="on">
+<!doctype html>
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GF Topografías Colombia | Topografía, fotogrametría y GNSS RTK</title>
-<meta name="description" content="GF Topografías Colombia: levantamientos topográficos, loteo y linderos, curvas de nivel, volúmenes, fotogrametría y apoyo topográfico en obras civiles con estación total, GNSS RTK y dron en Colombia. Planos DWG en MAGNA-SIRGAS.">
-<!-- Dirección pública del sitio (GitHub Pages). Si un día usas dominio propio, cámbiala aquí, en og:url, og:image,
-     los datos estructurados, privacidad.html, robots.txt y sitemap.xml (ver LEEME.md) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GF Topografías Colombia: topografía de precisión para obras civiles</title>
+<meta name="description" content="Levantamientos topográficos, replanteo y control de obra, loteo y linderos, curvas de nivel, volúmenes y fotogrametría con GNSS RTK, estación total y dron en Colombia. Planos DWG en MAGNA-SIRGAS.">
 <link rel="canonical" href="https://eonxxx.github.io/GF-Topcol/">
-<meta name="theme-color" content="#0F1A22">
-<meta name="color-scheme" content="dark light">
-<meta name="format-detection" content="telephone=no">
-
-<!-- Vista previa al compartir (WhatsApp, Facebook, etc.) -->
+<meta name="theme-color" content="#05142c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="GF Topografías Colombia">
-<meta property="og:title" content="GF Topografías Colombia | Topografía real, del dron al plano">
-<meta property="og:description" content="Levantamientos, loteos, fotogrametría y apoyo topográfico en obras civiles. Cotiza por WhatsApp.">
+<meta property="og:title" content="GF Topografías Colombia: topografía de precisión para obras civiles">
+<meta property="og:description" content="Levantamientos, replanteo y control topográfico para vías, puentes, fincas y lotes en Colombia.">
 <meta property="og:url" content="https://eonxxx.github.io/GF-Topcol/">
 <meta property="og:image" content="https://eonxxx.github.io/GF-Topcol/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de GF Topografías Colombia sobre un paisaje de campo con curvas de nivel">
+<meta property="og:image:alt" content="GF Topografías Colombia: modelo de terreno con una vía y su abscisado.">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Íconos -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-
-<!-- Fuentes y estilos -->
-<link rel="preload" href="fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=0815d997dd">
-
-<!-- Tema y animación antes de pintar la página, para que no parpadee (igual en todas las páginas) -->
-<script>
-(function(){
-  var d=document.documentElement,t=null,m=null;
-  try{t=localStorage.getItem('gf-theme');m=localStorage.getItem('gf-motion')}catch(e){}
-  d.setAttribute('data-theme',t==='light'?'light':'dark');
-  d.setAttribute('data-motion',m==='off'?'off':'on');
-  d.classList.add('js');
-})();
-</script>
-<script src="js/config.js?v=4aae51b055" defer></script>
-<script src="js/nucleo.js?v=0038491042" defer></script>
-<script src="js/fondo.js?v=a1a1edf71c" defer></script>
-<script src="js/paisajes.js?v=47750dfa77" defer></script>
-<script src="js/geometria.js?v=7f1eeb8d81" defer></script>
-<script src="js/main.js?v=facf152f60" defer></script>
-
-<!-- Datos estructurados para buscadores -->
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/tokens.css?v=1d9f2ab457" as="style">
+<link rel="preload" href="css/base.css?v=604395dec0" as="style">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/sitio.css?v=584767deac">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "GF Topografías Colombia",
-  "description": "Levantamientos topográficos, loteo y linderos, curvas de nivel y volúmenes, fotogrametría y apoyo topográfico en obras civiles en Colombia.",
-  "url": "https://eonxxx.github.io/GF-Topcol/",
-  "image": "https://eonxxx.github.io/GF-Topcol/img/og-image.jpg",
-  "logo": "https://eonxxx.github.io/GF-Topcol/img/logo.png",
-  "telephone": "+57 320 416 4329",
-  "address": {"@type": "PostalAddress", "addressCountry": "CO"},
-  "areaServed": {"@type": "Country", "name": "Colombia"},
-  "knowsAbout": ["Topografía", "Levantamiento topográfico", "Loteo y linderos", "Curvas de nivel", "Topografía para obras civiles", "Fotogrametría", "Ortomosaico", "GNSS RTK", "MAGNA-SIRGAS"]
-}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"GF Topografías Colombia","url":"https://eonxxx.github.io/GF-Topcol/","logo":"https://eonxxx.github.io/GF-Topcol/img/icon-512.png","image":"https://eonxxx.github.io/GF-Topcol/img/og-image.jpg","telephone":"+57 320 416 4329","areaServed":{"@type":"Country","name":"Colombia"},"address":{"@type":"PostalAddress","addressCountry":"CO"},"description":"Topografía para obras civiles, fincas y lotes: levantamientos, replanteo y control de obra, loteo y linderos, curvas de nivel, volúmenes y fotogrametría.","knowsAbout":["Topografía","GNSS RTK","Estación total","Fotogrametría","MAGNA-SIRGAS"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div id="progress" aria-hidden="true"></div>
-<canvas id="topo" aria-hidden="true"></canvas>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<!-- ENCABEZADO -->
-<header class="hdr">
-  <div class="nav">
-    <span class="pill" aria-hidden="true"></span>
-    <a class="brand" href="#inicio" aria-label="GF Topografías Colombia: ir al inicio">
-      <img class="lg lg-oscuro" src="img/logo-horizontal-blanco.svg" alt="" width="310" height="56" loading="lazy" decoding="async">
-      <img class="lg lg-claro" src="img/logo-horizontal.svg" alt="" width="310" height="56" loading="lazy" decoding="async">
+<header class="barra">
+  <div class="barra-dentro container">
+    <a class="barra-logo" href="./" aria-label="GF Topografías Colombia, inicio">
+      <img src="img/logo-horizontal-blanco.svg" alt="" width="188" height="34">
     </a>
-
-    <nav class="links" aria-label="Principal">
-      <div class="dd" data-dd="serv">
-        <button class="lk" type="button" data-sec="servicios" aria-expanded="false" aria-controls="ddServ">Servicios<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="mega" id="ddServ" hidden>
-          <div class="mega-in">
-            <div>
-              <p class="mega-h">Qué hacemos <a href="#servicios">Ver la sección</a></p>
-              <div class="mega-list" id="megaServ"></div>
-            </div>
-            <aside class="mega-side">
-              <h4>¿No sabes cuál necesitas?</h4>
-              <p>Cuéntanos qué vas a hacer con el terreno y te decimos qué trabajo te sirve.</p>
-              <a class="lnk" href="#calculadora">Calcular el área de mi lote</a>
-              <a class="btn primary sm" href="#" data-wa="Hola, no sé qué servicio de topografía necesito. ¿Me ayudan?">Pregúntanos por WhatsApp</a>
-            </aside>
-          </div>
-        </div>
-      </div>
-      <div class="dd" data-dd="trab">
-        <button class="lk" type="button" data-sec="trabajos" aria-expanded="false" aria-controls="ddTrab">Trabajos<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="mega" id="ddTrab" hidden>
-          <p class="mega-h">Ocho tipos de trabajo, por categoría <a href="#trabajos">Ver todos</a></p>
-          <div class="mega-cols" id="megaTrab"></div>
-        </div>
-      </div>
-      <a class="lk" href="#calculadora" data-sec="calculadora">Calcular área</a>
-      <a class="lk" href="#campo" data-sec="campo">Equipos</a>
-      <a class="lk" href="#proceso" data-sec="proceso">Cómo trabajamos</a>
-      <a class="lk" href="#faq" data-sec="faq">Preguntas</a>
+    <nav class="barra-nav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#equipos">Equipos</a>
+      <a href="#calcular">Calculadora</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-
-    <div class="tgls">
-      <button class="sw" type="button" role="switch" data-switch="theme" aria-checked="true" aria-label="Modo oscuro" data-tip="Modo oscuro">
-        <span class="sw-track">
-          <svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <span class="sw-knob">
-            <svg class="ico k-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <svg class="ico k-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          </span>
-        </span>
-      </button>
-      <button class="sw sw-motion" type="button" role="switch" data-switch="motion" aria-checked="true" aria-label="Animación del fondo" data-tip="Animación">
-        <span class="sw-track">
-          <svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-          <svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>
-          <span class="sw-knob">
-            <svg class="ico k-on sw-wave" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>
-            <svg class="ico k-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-          </span>
-        </span>
-      </button>
-    </div>
-    <a class="btn primary sm cta" href="#cotizar">Cotizar</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <a class="boton boton-oro boton-chico" href="#cotizar">Cotizar</a>
   </div>
 </header>
 
-<!-- MENÚ MÓVIL -->
-<div class="mnav" id="mnav" hidden>
-  <div class="mnav-bg" data-close></div>
-  <div class="mnav-in" role="dialog" aria-modal="true" aria-label="Menú del sitio">
-    <div class="mnav-wrap">
-      <nav aria-label="Secciones">
-        <ol class="mlist">
-          <li>
-            <div class="mrow"><a href="#servicios" data-sec="servicios"><b>Servicios</b><small>Qué hacemos y con qué equipos</small></a>
-              <button class="mexp" type="button" aria-expanded="false" aria-controls="mSubServ" aria-label="Ver los servicios"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-            <ul class="msub" id="mSubServ" hidden></ul>
-          </li>
-          <li>
-            <div class="mrow"><a href="#trabajos" data-sec="trabajos"><b>Trabajos</b><small>Ejemplos en predios y obras civiles</small></a>
-              <button class="mexp" type="button" aria-expanded="false" aria-controls="mSubTrab" aria-label="Ver los tipos de trabajo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-            <ul class="msub" id="mSubTrab" hidden></ul>
-          </li>
-          <li><div class="mrow"><a href="#calculadora" data-sec="calculadora"><b>Calcular área</b><small>Herramienta gratis con tus coordenadas</small></a></div></li>
-          <li><div class="mrow"><a href="#campo" data-sec="campo"><b>Equipos</b><small>Dron, estación total y GNSS RTK</small></a></div></li>
-          <li><div class="mrow"><a href="#proceso" data-sec="proceso"><b>Cómo trabajamos</b><small>Cuatro pasos, del alcance a la entrega</small></a></div></li>
-          <li><div class="mrow"><a href="#faq" data-sec="faq"><b>Preguntas</b><small>Precios, plazos, zonas y entregables</small></a></div></li>
-        </ol>
-      </nav>
-      <div class="mset">
-        <span class="mset-t">Ajustes</span>
-        <button class="sw sw-row" type="button" role="switch" data-switch="theme" aria-checked="true" aria-labelledby="lbTheme" aria-describedby="stTheme">
-          <span><b id="lbTheme">Modo oscuro</b><small id="stTheme" data-state="theme">Activado</small></span>
-          <span class="sw-track">
-            <svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <span class="sw-knob">
-              <svg class="ico k-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-              <svg class="ico k-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            </span>
-          </span>
-        </button>
-        <button class="sw sw-row" type="button" role="switch" data-switch="motion" aria-checked="true" aria-labelledby="lbMotion" aria-describedby="stMotion">
-          <span><b id="lbMotion">Animación del fondo</b><small id="stMotion" data-state="motion">Las curvas y los paisajes se mueven</small></span>
-          <span class="sw-track">
-            <svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>
-            <span class="sw-knob">
-              <svg class="ico k-on sw-wave" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>
-              <svg class="ico k-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            </span>
-          </span>
-        </button>
+<main id="contenido">
+
+<section class="inicio" aria-labelledby="inicio-titulo">
+  <div class="container inicio-grilla">
+    <div class="inicio-texto">
+      <h1 id="inicio-titulo">Topografía de precisión para obras civiles</h1>
+      <p class="lead">Levantamientos, replanteo y control topográfico para vías, puentes, fincas y lotes.</p>
+      <div class="acciones">
+        <a class="boton boton-oro" href="https://wa.me/573204164329?text=Hola%2C%20GF%20Topograf%C3%ADas.%20Quiero%20cotizar%20un%20trabajo%20de%20topograf%C3%ADa." rel="noopener" target="_blank">Cotizar por WhatsApp</a>
+        <a class="boton" href="#servicios">Ver servicios</a>
       </div>
-      <div class="mcta">
-        <a class="btn primary" href="#" data-wa="Hola, quiero cotizar un trabajo de topografía."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn" href="#" data-tel data-keep><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+    </div>
+    <figure class="inicio-figura">
+<!-- terreno:inicio -->
+<svg class="terreno" viewBox="0 0 905 531" role="img" aria-labelledby="terrenoTit">
+<title id="terrenoTit">Ilustración: modelo de terreno con curvas de nivel, una vía con su abscisado que cruza una quebrada por un puente y una base GNSS en la loma</title>
+<path class="t-cara" d="M252 81L272 80 283 71 263 70ZM272 80L293 79 304 71 283 71Z"/>
+<path class="t-curva" d="M254 81L256 79M256 79L267 70M273 80L273 80M291 79L296 77M273 80L290 71"/>
+<path class="t-cara" d="M241 92L261 90 272 80 252 81ZM293 79L314 79 325 71 304 71ZM261 90L282 88 293 79 272 80ZM314 79L335 79 346 73 325 71Z"/>
+<path class="t-curva" d="M242 92L242 91M258 91L272 81M242 91L254 81M312 71L296 77M274 89L288 81M273 80L272 81M288 81L291 79M331 79L337 78"/>
+<path class="t-maestra" d="M309 79L318 76M337 72L318 76"/>
+<path class="t-cara" d="M230 104L250 101 261 90 241 92ZM282 88L303 87 314 79 293 79ZM335 79L355 81 366 76 346 73ZM250 101L271 99 282 88 261 90ZM303 87L324 86 335 79 314 79ZM355 81L376 86 387 80 366 76Z"/>
+<path class="t-curva" d="M231 103L232 103M246 102L257 92M232 103L242 92M257 92L258 91M365 77L351 77M351 77L337 78M261 100L269 94M269 94L274 89M307 87L322 82M322 82L331 79M375 86L376 86M380 79L365 77"/>
+<path class="t-maestra" d="M290 88L303 82M303 82L309 79"/>
+<path class="t-cara" d="M219 116L239 114 250 101 230 104ZM271 99L292 96 303 87 282 88ZM324 86L344 88 355 81 335 79ZM376 86L397 93 408 87 387 80ZM239 114L260 111 271 99 250 101ZM292 96L313 96 324 86 303 87ZM344 88L365 93 376 86 355 81Z"/>
+<path class="t-curva" d="M222 116L224 114M238 114L245 104M224 114L231 103M245 104L246 102M291 97L294 95M329 87L352 83M378 87L377 86M377 86L376 86M252 112L257 105M257 105L261 100M309 96L319 91M307 87L294 95M375 86L352 83"/>
+<path class="t-maestra" d="M276 98L280 95M280 95L290 88"/>
+<path class="t-cara" d="M397 93L418 102 429 95 408 87ZM208 129L228 127 239 114 219 116ZM260 111L281 108 292 96 271 99ZM313 96L333 97 344 88 324 86ZM365 93L386 100 397 93 376 86ZM418 102L438 114 449 106 429 95Z"/>
+<path class="t-curva" d="M423 99L419 95M419 95L408 87M216 128L218 124M236 118L237 115M218 124L222 116M237 115L238 114M284 105L291 97M291 97L291 97M329 87L319 91M395 94L392 93M392 93L378 87M425 106L425 103M425 103L423 99"/>
+<path class="t-maestra" d="M266 110L269 107M269 107L276 98M446 108L446 106M446 106L445 104"/>
+<path class="t-cara" d="M228 127L249 125 260 111 239 114ZM281 108L302 107 313 96 292 96ZM333 97L354 101 365 93 344 88ZM386 100L407 110 418 102 397 93ZM438 114L459 131 470 121 449 106ZM197 143L217 142 228 127 208 129ZM249 125L270 123 281 108 260 111ZM302 107L322 108 333 97 313 96ZM354 101L375 108 386 100 365 93Z"/>
+<path class="t-curva" d="M232 127L233 125M247 125L250 116M233 125L236 118M250 116L252 112M281 108L281 108M299 107L307 98M281 108L284 105M307 98L309 96M335 97L360 96M407 110L401 101M401 101L395 94M455 127L460 119M460 119L461 115M214 142L214 134M214 134L216 128M377 107L367 101M367 101L360 96"/>
+<path class="t-maestra" d="M443 118L444 115M444 115L446 108M262 123L264 117M264 117L266 110"/>
+<path class="t-cara" d="M407 110L427 122 438 114 418 102ZM459 131L480 153 491 142 470 121ZM217 142L238 140 249 125 228 127ZM270 123L291 121 302 107 281 108ZM322 108L343 112 354 101 333 97ZM375 108L396 118 407 110 386 100ZM427 122L448 139 459 131 438 114ZM480 153L501 175 512 164 491 142Z"/>
+<path class="t-curva" d="M426 121L426 112M426 112L425 106M482 151L490 142M472 145L478 138M464 136L467 133M490 142L490 141M478 138L482 133M467 133L473 124M231 141L230 135M247 128L247 126M230 135L232 127M247 126L247 125M278 122L279 118M298 112L298 109M279 118L281 108M298 109L299 107M324 109L325 108M325 108L335 97M407 110L407 110M377 109L377 108M407 110L407 110M377 108L377 107M451 137L454 129M454 129L455 127M496 170L504 161M480 153L480 153M504 161L506 158M480 153L482 151"/>
+<path class="t-maestra" d="M438 131L440 126M440 126L443 118M488 162L492 157M492 157L498 150"/>
+<path class="t-cara" d="M185 158L206 158 217 142 197 143ZM238 140L259 139 270 123 249 125ZM291 121L311 123 322 108 302 107ZM343 112L364 119 375 108 354 101ZM396 118L416 131 427 122 407 110ZM448 139L469 162 480 153 459 131ZM501 175L521 186 532 175 512 164ZM206 158L227 157 238 140 217 142ZM259 139L280 138 291 121 270 123ZM311 123L332 126 343 112 322 108Z"/>
+<path class="t-curva" d="M196 158L195 153M214 146L214 144M195 153L196 144M214 144L214 142M247 140L246 136M246 136L247 128M299 122L298 118M298 118L298 112M425 124L426 122M404 123L405 120M426 122L426 121M405 120L407 110M464 157L470 149M457 149L460 144M449 140L449 140M470 149L472 145M460 144L464 136M449 140L451 137M511 180L515 175M515 175L520 169M216 158L215 153M233 149L231 145M215 153L214 146M231 145L231 141M282 134L280 128M280 128L278 122M335 122L331 116M331 116L324 109"/>
+<path class="t-maestra" d="M263 133L262 127M262 127L262 123M265 139L264 136M264 136L263 133"/>
+<path class="t-cara" d="M364 119L385 129 396 118 375 108ZM416 131L437 148 448 139 427 122ZM469 162L490 185 501 175 480 153ZM521 186L542 181 553 171 532 175ZM174 173L195 174 206 158 185 158ZM227 157L248 157 259 139 238 140ZM280 138L300 140 311 123 291 121ZM332 126L353 133 364 119 343 112ZM385 129L405 142 416 131 396 118ZM437 148L458 170 469 162 448 139ZM490 185L510 197 521 186 501 175Z"/>
+<path class="t-curva" d="M368 122L370 119M370 119L377 109M420 134L421 132M421 132L425 124M487 182L494 172M472 165L473 164M494 172L496 170M473 164L480 153M526 185L529 182M538 182L549 173M529 182L538 174M549 173L550 171M200 168L196 162M196 162L196 158M236 157L234 154M252 151L248 145M234 154L233 149M248 145L247 140M285 139L284 136M305 132L302 127M284 136L282 134M302 127L299 122M360 124L348 123M348 123L335 122M395 135L398 130M398 130L404 123M458 170L463 159M450 161L453 155M442 153L443 150M463 159L464 157M453 155L457 149M443 150L449 140M502 193L509 186M509 186L511 180"/>
+<path class="t-maestra" d="M432 144L436 136M436 136L438 131M479 174L484 168M484 168L488 162M176 173L176 172M176 172L176 171"/>
+<path class="t-cara" d="M542 181L563 169 574 159 553 171ZM195 174L216 175 227 157 206 158ZM248 157L268 157 280 138 259 139ZM300 140L321 143 332 126 311 123ZM353 133L374 143 385 129 364 119ZM405 142L426 157 437 148 416 131ZM458 170L479 194 490 185 469 162ZM510 197L531 193 542 181 521 186ZM563 169L584 160 595 151 574 159ZM163 188L184 191 195 174 174 173ZM216 175L237 176 248 157 227 157Z"/>
+<path class="t-curva" d="M554 175L561 168M561 171L573 160M561 168L566 164M573 160L573 160M203 175L201 171M221 167L218 162M201 171L200 168M218 162L216 158M256 157L253 154M253 154L252 151M322 143L311 135M311 135L305 132M368 122L360 124M412 146L413 143M413 143L420 134M480 193L486 183M465 178L467 174M486 183L487 182M467 174L472 165M515 196L517 194M528 194L535 185M517 194L526 185M535 185L538 182M569 167L573 163M577 163L588 155M573 163L582 156M588 155L590 152M228 176L223 171M242 166L238 162M223 171L221 167M238 162L236 157"/>
+<path class="t-maestra" d="M547 179L549 176M549 176L559 168M272 151L268 145M268 145L265 139M425 156L430 147M430 147L432 144M472 186L477 179M477 179L479 174M186 188L179 181M179 181L176 173"/>
+<path class="t-cara" d="M268 157L289 159 300 140 280 138ZM321 143L342 150 353 133 332 126ZM374 143L394 154 405 142 385 129ZM426 157L447 178 458 170 437 148ZM479 194L499 209 510 197 490 185ZM531 193L552 181 563 169 542 181ZM584 160L604 156 615 147 595 151ZM184 191L205 193 216 175 195 174ZM237 176L257 177 268 157 248 157ZM289 159L310 162 321 143 300 140ZM342 150L363 158 374 143 353 133ZM394 154L415 168 426 157 405 142Z"/>
+<path class="t-curva" d="M295 148L291 145M291 145L285 139M343 148L323 143M323 143L322 143M378 145L382 142M382 142L395 135M457 170L458 170M443 174L447 166M434 165L436 161M458 170L458 170M447 166L450 161M436 161L442 153M494 205L502 196M479 194L480 194M502 196L502 193M480 194L480 193M543 186L549 180M550 182L560 172M549 180L554 175M560 172L561 171M598 157L614 148M614 148L615 147M210 184L206 180M206 180L203 175M253 177L246 171M264 165L260 162M246 171L242 166M260 162L256 157M313 158L303 152M303 152L295 148M371 147L352 147M352 147L343 148M399 157L401 155M401 155L412 146"/>
+<path class="t-maestra" d="M281 158L275 153M275 153L272 151M536 190L539 187M539 187L547 179M586 160L589 158M589 158L602 150M189 191L187 189M187 189L186 188M415 168L424 157M424 157L425 156"/>
+<path class="t-cara" d="M447 178L468 202 479 194 458 170ZM499 209L520 207 531 193 510 197ZM552 181L573 171 584 160 563 169ZM152 203L173 207 184 191 163 188ZM604 156L625 154 636 146 615 147ZM205 193L226 195 237 176 216 175ZM257 177L278 179 289 159 268 157ZM310 162L331 168 342 150 321 143ZM363 158L383 169 394 154 374 143ZM415 168L436 186 447 178 426 157ZM468 202L488 220 499 209 479 194ZM520 207L541 195 552 181 531 193ZM573 171L593 165 604 156 584 160Z"/>
+<path class="t-curva" d="M458 191L461 185M451 182L452 180M461 185L465 178M452 180L457 170M506 208L507 205M523 203L526 196M507 205L515 196M526 196L528 194M558 178L561 175M565 174L574 167M561 175L569 167M574 167L577 163M166 205L159 200M159 200L157 197M612 155L628 149M628 149L633 146M221 195L214 188M233 182L230 179M214 188L210 184M230 179L228 176M279 177L270 170M270 170L264 165M333 164L318 159M318 159L313 158M376 165L389 162M378 145L371 147M436 186L441 176M425 177L428 172M441 176L443 174M428 172L434 165M485 217L493 207M474 208L477 204M493 207L494 205M477 204L479 194M521 207L521 206M535 198L540 191M544 191L549 183M521 206L523 203M540 191L543 186M549 183L550 182M584 168L594 161M594 161L598 157"/>
+<path class="t-maestra" d="M465 199L470 189M470 189L472 186M287 163L285 161M285 161L281 158M528 202L531 198M531 198L536 190M573 171L574 170M574 170L586 160"/>
+<path class="t-cara" d="M173 207L194 210 205 193 184 191ZM625 154L646 152 657 146 636 146ZM226 195L246 197 257 177 237 176ZM278 179L299 183 310 162 289 159ZM331 168L351 176 363 158 342 150ZM383 169L404 181 415 168 394 154ZM436 186L457 209 468 202 447 178ZM488 220L509 222 520 207 499 209ZM541 195L562 183 573 171 552 181ZM141 217L162 222 173 207 152 203ZM593 165L614 162 625 154 604 156ZM194 210L215 213 226 195 205 193ZM646 152L667 151 678 146 657 146ZM246 197L267 200 278 179 257 177ZM299 183L320 188 331 168 310 162Z"/>
+<path class="t-curva" d="M628 154L639 150M645 152L647 152M639 150L653 146M248 194L239 187M256 180L254 179M239 187L233 182M254 179L253 177M286 180L281 178M281 178L279 177M357 167L342 165M342 165L333 164M399 157L389 162M451 203L455 196M444 195L445 191M436 187L436 186M455 196L458 191M445 191L451 182M436 186L436 186M499 221L497 216M497 216L506 208M542 194L542 194M549 190L552 186M556 186L563 178M542 194L544 191M552 186L558 178M563 178L565 174M171 209L169 208M169 208L166 205M595 165L598 163M609 163L622 156M598 163L612 155M224 197L223 196M223 196L221 195M674 146L647 152M254 198L250 195M272 191L265 187M250 195L248 194M265 187L256 180"/>
+<path class="t-maestra" d="M199 202L194 198M194 198L189 191M305 172L298 169M298 169L287 163M398 178L414 168M414 168L415 168M462 206L464 200M464 200L465 199M215 213L203 206M203 206L199 202M663 152L669 150M325 179L315 176M315 176L305 172"/>
+<path class="t-cara" d="M351 176L372 185 383 169 363 158ZM404 181L425 196 436 186 415 168ZM457 209L477 230 488 220 468 202ZM509 222L530 211 541 195 520 207ZM562 183L582 176 593 165 573 171ZM162 222L183 227 194 210 173 207ZM614 162L635 159 646 152 625 154ZM215 213L235 216 246 197 226 195ZM667 151L687 151 698 147 678 146ZM267 200L288 203 299 183 278 179ZM320 188L340 195 351 176 331 168ZM372 185L393 196 404 181 383 169ZM425 196L446 216 457 209 436 186ZM477 230L498 237 509 222 488 220Z"/>
+<path class="t-curva" d="M376 165L357 167M414 189L418 183M418 183L425 177M477 229L484 218M468 220L472 214M484 218L485 217M472 214L474 208M514 219L515 217M529 211L533 201M515 217L521 207M533 201L535 198M573 179L580 173M582 176L584 174M580 173L584 168M187 221L178 216M178 216L171 209M623 161L643 153M628 154L622 156M643 153L645 152M240 209L232 204M232 204L224 197M683 151L689 151M289 200L278 194M297 186L294 185M278 194L272 191M294 185L286 180M446 216L449 206M436 207L438 202M427 199L428 197M449 206L451 203M438 202L444 195M428 197L436 187M504 229L484 228M484 228L499 221"/>
+<path class="t-maestra" d="M369 184L373 184M459 212L460 210M460 210L462 206M521 215L524 209M524 209L528 202M563 182L564 181M564 181L573 171M215 213L215 213M215 213L215 213M698 147L669 150M347 183L338 181M338 181L325 179M398 178L373 184"/>
+<path class="t-cara" d="M530 211L551 197 562 183 541 195ZM130 231L151 237 162 222 141 217ZM582 176L603 171 614 162 593 165ZM183 227L204 231 215 213 194 210ZM635 159L656 157 667 151 646 152ZM235 216L256 219 267 200 246 197ZM687 151L708 153 719 149 698 147ZM288 203L309 208 320 188 299 183ZM340 195L361 203 372 185 351 176ZM393 196L414 208 425 196 404 181ZM446 216L466 238 477 230 457 209ZM498 237L519 229 530 211 509 222ZM551 197L571 188 582 176 562 183ZM151 237L172 242 183 227 162 222ZM603 171L624 167 635 159 614 162ZM204 231L224 234 235 216 215 213ZM656 157L676 156 687 151 667 151Z"/>
+<path class="t-curva" d="M535 207L537 204M542 203L546 197M548 199L554 189M537 204L542 194M546 197L549 190M554 189L556 186M153 234L139 229M139 229L134 226M594 173L605 166M595 165L584 174M605 166L609 163M202 230L190 224M190 224L187 221M653 157L658 156M256 219L244 212M264 205L261 203M244 212L240 209M261 203L254 198M716 150L699 151M699 151L689 151M306 207L292 201M316 194L312 192M292 201L289 200M312 192L297 186M358 202L362 202M397 198L400 196M400 196L414 189M476 231L476 229M462 233L466 225M446 216L446 216M476 229L477 229M466 225L468 220M446 216L446 216M501 236L501 235M510 232L510 227M528 213L528 212M501 235L504 229M510 227L514 219M528 212L529 211M564 191L570 184M581 177L582 176M570 184L573 179M582 176L582 176M166 241L155 236M155 236L153 234M606 170L610 168M610 168L623 161M670 156L680 155M683 151L658 156"/>
+<path class="t-maestra" d="M638 159L649 156M649 156L663 152M369 184L347 183M454 225L456 221M456 221L459 212M518 229L519 219M519 219L521 215M556 195L558 192M558 192L563 182M619 168L631 162M230 225L224 221M224 221L215 213"/>
+<path class="t-cara" d="M256 219L277 223 288 203 267 200ZM708 153L729 156 740 153 719 149ZM309 208L329 213 340 195 320 188ZM361 203L382 212 393 196 372 185ZM414 208L434 224 446 216 425 196ZM466 238L487 251 498 237 477 230ZM519 229L540 214 551 197 530 211ZM119 245L140 251 151 237 130 231ZM571 188L592 182 603 171 582 176ZM172 242L193 247 204 231 183 227ZM624 167L645 164 656 157 635 159ZM224 234L245 238 256 219 235 216ZM676 156L697 157 708 153 687 151ZM277 223L298 227 309 208 288 203ZM729 156L750 161 761 158 740 153ZM329 213L350 220 361 203 340 195ZM382 212L403 222 414 208 393 196Z"/>
+<path class="t-curva" d="M281 215L274 210M274 210L264 205M710 153L732 155M737 152L716 150M338 199L333 198M333 198L316 194M390 200L368 201M368 201L362 202M428 220L431 213M416 210L416 209M431 213L436 207M416 209L427 199M474 243L485 238M485 238L476 231M525 225L526 222M531 220L533 214M537 216L541 207M546 204L548 200M526 222L528 213M533 214L535 207M541 207L542 203M548 200L548 199M572 187L573 187M583 184L590 178M573 187L581 177M590 178L594 173M203 231L203 231M203 231L202 230M632 166L649 159M649 159L653 157M256 219L256 219M256 219L256 219M708 153L705 153M692 156L699 156M705 153L680 155M300 223L288 217M308 208L308 208M288 217L281 215M308 208L306 207M754 160L740 157M740 157L732 155M341 217L351 219M358 202L338 199M397 219L408 215M397 198L390 200"/>
+<path class="t-maestra" d="M638 159L631 162M246 236L236 229M236 229L230 225"/>
+<path class="t-cara" d="M434 224L455 245 466 238 446 216ZM487 251L508 248 519 229 498 237ZM540 214L560 202 571 188 551 197ZM140 251L161 257 172 242 151 237ZM592 182L613 177 624 167 603 171ZM193 247L213 251 224 234 204 231ZM645 164L665 162 676 156 656 157ZM245 238L266 241 277 223 256 219ZM697 157L718 159 729 156 708 153ZM298 227L318 232 329 213 309 208ZM750 161L770 168 781 165 761 158ZM350 220L371 228 382 212 361 203ZM403 222L423 234 434 224 414 208ZM455 245L476 263 487 251 466 238ZM508 248L529 234 540 214 519 229ZM108 258L129 264 140 251 119 245ZM560 202L581 195 592 182 571 188Z"/>
+<path class="t-curva" d="M457 244L460 235M439 229L440 227M460 235L462 233M440 227L446 216M497 250L495 245M510 245L507 237M495 245L501 236M507 237L510 232M543 212L545 210M558 204L563 195M545 210L546 204M563 195L564 191M171 243L170 243M170 243L166 241M594 181L595 180M595 180L606 170M219 243L213 239M213 239L203 231M646 164L652 162M662 162L668 160M652 162L670 156M273 230L268 227M268 227L256 219M724 157L706 156M710 153L708 153M706 156L699 156M319 231L303 224M329 215L328 214M303 224L300 223M328 214L308 208M774 167L762 163M762 163L754 160M375 222L354 219M354 219L351 219M419 231L423 223M423 223L428 220M416 210L408 215M468 256L474 249M457 246L458 245M474 249L474 243M458 245L457 244M509 247L509 246M522 238L523 232M528 234L530 225M536 221L536 217M509 246L510 245M523 232L525 225M530 225L531 220M536 217L537 216M566 200L568 197M575 197L581 189M568 197L572 187M581 189L583 184"/>
+<path class="t-maestra" d="M448 238L450 231M450 231L454 225M518 230L518 229M518 229L518 229M550 208L554 202M554 202L556 195M605 179L616 171M616 171L619 168M252 239L248 236M248 236L246 236M515 243L516 239M516 239L518 230"/>
+<path class="t-cara" d="M161 257L182 262 193 247 172 242ZM613 177L634 173 645 164 624 167ZM213 251L234 255 245 238 224 234ZM665 162L686 162 697 157 676 156ZM266 241L287 245 298 227 277 223ZM718 159L739 165 750 161 729 156ZM318 232L339 238 350 220 329 213ZM770 168L791 177 802 173 781 165ZM371 228L392 236 403 222 382 212ZM423 234L444 252 455 245 434 224ZM476 263L497 267 508 248 487 251ZM529 234L549 220 560 202 540 214ZM129 264L150 270 161 257 140 251ZM581 195L602 189 613 177 592 182ZM182 262L202 266 213 251 193 247ZM634 173L654 170 665 162 645 164ZM234 255L255 258 266 241 245 238ZM686 162L707 164 718 159 697 157ZM287 245L307 249 318 232 298 227Z"/>
+<path class="t-curva" d="M187 254L181 250M181 250L171 243M617 176L622 173M630 174L642 166M622 173L632 166M235 254L224 247M224 247L219 243M681 162L689 160M692 156L668 160M290 239L281 234M281 234L273 230M746 162L738 161M738 161L724 157M339 237L320 231M320 231L319 231M341 217L329 215M800 174L798 172M788 176L778 170M798 172L788 167M778 170L774 167M397 219L375 222M431 241L432 237M432 237L439 229M501 260L492 255M492 255L497 250M534 230L535 227M540 226L543 220M556 209L557 205M535 227L536 221M543 220L543 212M557 205L558 204M585 194L587 191M587 191L594 181M203 265L193 258M193 258L187 254M643 171L657 165M646 164L642 166M657 165L662 162M236 255L235 254M235 254L235 254M715 160L703 160M703 160L689 160M308 248L295 241M295 241L290 239"/>
+<path class="t-maestra" d="M442 251L445 242M445 242L448 238M547 221L550 212M550 212L550 208M596 191L603 183M603 183L605 179M262 247L259 244M259 244L252 239"/>
+<path class="t-cara" d="M739 165L759 172 770 168 750 161ZM339 238L360 244 371 228 350 220ZM791 177L812 187 823 182 802 173ZM392 236L412 246 423 234 403 222ZM444 252L465 272 476 263 455 245ZM497 267L517 256 529 234 508 248ZM97 272L118 278 129 264 108 258ZM549 220L570 210 581 195 560 202ZM150 270L171 275 182 262 161 257ZM602 189L623 184 634 173 613 177ZM202 266L223 270 234 255 213 251ZM654 170L675 169 686 162 665 162ZM255 258L276 262 287 245 266 241ZM707 164L728 169 739 165 718 159ZM307 249L328 254 339 238 318 232ZM759 172L780 182 791 177 770 168ZM360 244L381 251 392 236 371 228ZM812 187L833 198 844 191 823 182ZM412 246L433 261 444 252 423 234Z"/>
+<path class="t-curva" d="M765 170L757 167M757 167L746 162M361 242L340 237M340 237L339 237M815 185L809 180M809 180L800 174M402 241L409 235M409 235L419 231M461 268L467 260M452 260L454 256M467 260L468 256M454 256L457 246M500 265L500 264M507 261L507 256M522 248L521 242M528 235L528 234M500 264L501 260M507 256L509 247M521 242L522 238M528 234L528 234M124 270L117 267M117 267L104 263M554 217L555 215M562 214L565 207M571 209L575 199M555 215L556 209M565 207L566 200M575 199L575 197M608 188L610 185M619 185L628 176M610 185L617 176M628 176L630 174M205 267L204 266M204 266L203 265M658 170L669 166M669 166L681 162M738 165L735 164M735 164L715 160M314 251L309 249M309 249L308 248M791 177L790 177M781 181L771 174M790 177L788 176M771 174L765 170M385 245L366 242M366 242L361 242M821 192L818 188M818 188L815 185M423 253L424 248M424 248L431 241"/>
+<path class="t-maestra" d="M515 257L514 249M514 249L515 243M278 257L270 252M270 252L262 247M723 168L728 169M841 193L839 191M839 191L835 187M440 255L441 252M441 252L442 251"/>
+<path class="t-cara" d="M465 272L486 283 497 267 476 263ZM517 256L538 240 549 220 529 234ZM118 278L139 283 150 270 129 264ZM570 210L591 204 602 189 581 195ZM171 275L191 280 202 266 182 262ZM623 184L643 181 654 170 634 173ZM223 270L244 274 255 258 234 255ZM675 169L696 171 707 164 686 162ZM276 262L296 266 307 249 287 245ZM728 169L748 177 759 172 739 165ZM328 254L349 260 360 244 339 238ZM780 182L801 192 812 187 791 177ZM381 251L401 259 412 246 392 236ZM833 198L853 208 864 201 844 191ZM433 261L454 280 465 272 444 252ZM486 283L506 278 517 256 497 267ZM86 285L107 290 118 278 97 272ZM538 240L559 228 570 210 549 220ZM139 283L159 288 171 275 150 270ZM591 204L612 199 623 184 602 189Z"/>
+<path class="t-curva" d="M480 280L489 278M521 253L521 251M527 249L528 244M533 244L534 237M539 239L540 230M521 251L522 248M528 244L528 235M534 237L534 230M540 230L540 226M142 279L133 274M133 274L124 270M571 210L571 210M581 207L583 202M571 210L571 209M583 202L585 194M632 183L638 177M638 177L643 171M249 266L244 262M244 262L236 255M756 174L751 171M751 171L738 165M804 191L800 185M782 183L782 182M800 185L791 177M782 182L781 181M402 241L385 245M458 277L460 270M446 272L449 266M460 270L461 268M449 266L452 260M488 282L488 281M500 280L497 274M509 273L505 266M488 281L489 278M497 274L500 265M505 266L507 261M539 240L539 239M553 232L555 225M561 226L563 217M539 239L539 239M555 225L554 217M563 217L562 214M151 286L145 282M145 282L142 279M603 201L605 195M616 193L619 187M605 195L608 188M619 187L619 185"/>
+<path class="t-maestra" d="M546 225L547 222M547 222L547 221M591 203L595 193M595 193L596 191M678 169L705 165M289 264L282 259M282 259L278 257M730 170L728 169M728 169L728 169M850 206L846 199M846 199L841 193M436 264L437 262M437 262L440 255M515 260L514 259M514 259L515 257M546 236L547 232M547 232L546 225M591 204L591 204M591 204L591 203"/>
+<path class="t-cara" d="M191 280L212 284 223 270 202 266ZM643 181L664 179 675 169 654 170ZM244 274L265 277 276 262 255 258ZM696 171L717 176 728 169 707 164ZM296 266L317 270 328 254 307 249ZM748 177L769 187 780 182 759 172ZM349 260L370 266 381 251 360 244ZM801 192L822 204 833 198 812 187ZM401 259L422 271 433 261 412 246ZM853 208L874 218 885 210 864 201ZM454 280L475 296 486 283 465 272ZM506 278L527 263 538 240 517 256ZM107 290L128 296 139 283 118 278ZM559 228L580 221 591 204 570 210ZM159 288L180 293 191 280 171 275ZM612 199L632 195 643 181 623 184ZM212 284L233 288 244 274 223 270ZM664 179L685 181 696 171 675 169ZM265 277L285 281 296 266 276 262ZM717 176L737 184 748 177 728 169ZM317 270L338 275 349 260 328 254Z"/>
+<path class="t-curva" d="M216 279L211 274M211 274L205 267M646 181L648 179M648 179L658 170M261 277L253 270M253 270L249 266M326 257L324 256M324 256L314 251M770 187L763 179M763 179L756 174M827 201L825 196M808 196L807 193M825 196L821 192M807 193L804 191M411 265L413 260M413 260L423 253M879 215L877 209M877 209L873 205M468 291L480 283M456 282L458 280M480 283L480 280M458 280L458 277M509 276L509 275M521 268L521 261M527 263L527 254M533 251L533 247M509 275L509 273M521 261L521 253M527 254L527 249M533 247L533 244M561 228L561 227M570 224L571 219M580 221L581 211M561 227L561 226M571 219L571 210M581 211L581 207M614 198L615 197M627 196L630 188M615 197L616 193M630 188L632 183M223 287L219 282M219 282L216 279M345 265L341 262M341 262L326 257"/>
+<path class="t-maestra" d="M663 180L669 174M723 168L705 165M515 272L515 268M515 268L515 260M678 169L669 174M294 269L293 267M293 267L289 264M745 179L741 177M741 177L730 170"/>
+<path class="t-cara" d="M769 187L790 199 801 192 780 182ZM370 266L390 273 401 259 381 251ZM822 204L842 216 853 208 833 198ZM422 271L443 288 454 280 433 261ZM475 296L495 299 506 278 486 283ZM75 298L96 303 107 290 86 285ZM527 263L548 249 559 228 538 240ZM128 296L148 301 159 288 139 283ZM580 221L600 216 612 199 591 204ZM180 293L201 298 212 284 191 280ZM632 195L653 193 664 179 643 181ZM233 288L254 292 265 277 244 274ZM685 181L706 185 717 176 696 171ZM285 281L306 285 317 270 296 266ZM737 184L758 194 769 187 748 177ZM338 275L359 281 370 266 349 260ZM790 199L811 211 822 204 801 192ZM390 273L411 283 422 271 401 259ZM842 216L863 227 874 218 853 208ZM443 288L464 307 475 296 454 280Z"/>
+<path class="t-curva" d="M792 198L788 190M771 188L770 187M788 190L782 183M770 187L770 187M831 209L830 205M830 205L827 201M440 285L443 277M443 277L446 272M495 299L483 292M503 286L498 283M483 292L488 282M498 283L500 280M527 263L527 263M534 259L534 256M540 255L540 249M553 239L554 234M527 263L527 263M534 256L533 251M540 249L539 240M554 234L553 232M156 292L154 290M154 290L151 286M602 213L602 205M602 205L603 201M642 194L644 189M644 189L646 181M263 280L262 278M262 278L261 277M699 184L708 183M366 271L360 269M360 269L345 265M812 211L811 202M793 200L792 199M811 202L808 196M792 199L792 198M391 273L392 273M392 273L411 265M460 303L467 294M450 294L453 291M467 294L468 291M453 291L456 282"/>
+<path class="t-maestra" d="M851 210L851 208M851 208L850 206M428 276L429 273M429 273L436 264M546 250L547 242M547 242L546 236M591 218L591 213M591 213L591 204M662 182L663 180M663 180L663 180M310 280L304 275M304 275L294 269M751 191L748 185M748 185L745 179M854 222L854 217M854 217L851 210"/>
+<path class="t-cara" d="M495 299L516 288 527 263 506 278ZM96 303L117 308 128 296 107 290ZM548 249L569 241 580 221 559 228ZM148 301L169 306 180 293 159 288ZM600 216L621 212 632 195 612 199ZM201 298L222 302 233 288 212 284ZM653 193L674 194 685 181 664 179ZM254 292L274 296 285 281 265 277ZM706 185L726 193 737 184 717 176ZM306 285L327 290 338 275 317 270ZM758 194L779 207 790 199 769 187ZM359 281L379 287 390 273 370 266ZM811 211L831 224 842 216 822 204ZM411 283L432 297 443 288 422 271ZM464 307L484 317 495 299 475 296ZM64 311L85 315 96 303 75 298ZM516 288L537 273 548 249 527 263ZM117 308L137 313 148 301 128 296ZM569 241L589 235 600 216 580 221ZM169 306L190 310 201 298 180 293ZM621 212L642 210 653 193 632 195Z"/>
+<path class="t-curva" d="M495 299L495 299M503 295L502 292M510 291L508 285M522 275L521 270M495 299L495 299M502 292L503 286M508 285L509 276M521 270L521 268M554 247L554 244M563 243L563 236M571 236L571 229M580 221L580 221M554 244L553 239M563 236L561 228M571 229L570 224M580 221L580 221M161 304L158 298M158 298L156 292M602 216L602 215M615 213L615 207M628 202L627 198M602 215L602 213M615 207L614 198M627 198L627 196M228 295L225 291M225 291L223 287M276 294L269 287M269 287L263 280M710 187L709 185M709 185L708 183M773 203L773 196M773 196L771 188M390 274L388 274M388 274L366 271M831 224L832 214M812 212L812 212M832 214L831 209M812 212L812 211M435 295L438 287M438 287L440 285M483 316L485 316M523 283L523 280M529 278L529 273M535 274L535 265M541 264L541 258M523 280L522 275M529 273L527 263M535 265L534 259M541 258L540 255M572 240L572 238M583 237L582 230M572 238L571 236M582 230L580 221M630 211L629 208M645 206L643 199M629 208L628 202M643 199L642 194"/>
+<path class="t-maestra" d="M517 286L515 278M515 278L515 272M661 194L662 190M662 190L662 182M326 290L315 282M315 282L310 280M418 287L420 284M420 284L428 276M517 287L517 287M546 252L546 251M517 287L517 286M546 251L546 250M593 229L592 223M592 223L591 218"/>
+<path class="t-cara" d="M222 302L242 306 254 292 233 288ZM674 194L695 199 706 185 685 181ZM274 296L295 300 306 285 285 281ZM726 193L747 204 758 194 737 184ZM327 290L348 295 359 281 338 275ZM779 207L800 220 811 211 790 199ZM379 287L400 295 411 283 390 273ZM831 224L852 236 863 227 842 216ZM432 297L453 316 464 307 443 288ZM484 317L505 312 516 288 495 299ZM85 315L106 320 117 308 96 303ZM537 273L558 262 569 241 548 249ZM137 313L158 318 169 306 148 301ZM589 235L610 232 621 212 600 216ZM190 310L211 315 222 302 201 298ZM642 210L663 211 674 194 653 193ZM242 306L263 310 274 296 254 292ZM695 199L715 207 726 193 706 185ZM295 300L316 305 327 290 306 285ZM747 204L768 217 779 207 758 194ZM348 295L368 301 379 287 359 281Z"/>
+<path class="t-curva" d="M234 304L230 299M230 299L228 295M703 189L702 187M702 187L699 184M280 297L278 295M278 295L276 294M791 215L792 209M792 209L793 200M391 273L390 274M452 316L459 305M442 307L446 301M433 298L433 297M459 305L460 303M446 301L450 294M433 297L435 295M485 317L485 317M496 314L493 309M506 309L501 302M512 298L509 294M485 317L485 316M493 309L495 299M501 302L503 295M509 294L510 291M542 270L542 268M557 262L556 253M564 250L564 246M542 268L541 264M556 253L554 247M564 246L563 243M162 314L161 308M161 308L161 304M609 232L605 224M617 219L616 216M605 224L602 216M616 216L615 213M648 211L647 208M647 208L645 206M710 187L703 189M765 216L771 206M771 206L773 203"/>
+<path class="t-maestra" d="M747 204L750 194M750 194L751 191M851 236L854 226M854 226L854 222M550 266L549 260M549 260L546 252M595 234L594 232M594 232L593 229M668 204L665 199M665 199L661 194M327 290L327 290M327 290L326 290"/>
+<path class="t-cara" d="M800 220L820 234 831 224 811 211ZM400 295L421 308 432 297 411 283ZM453 316L473 332 484 317 464 307ZM53 324L74 328 85 315 64 311ZM505 312L526 297 537 273 516 288ZM106 320L126 325 137 313 117 308ZM558 262L578 256 589 235 569 241ZM158 318L179 323 190 310 169 306ZM610 232L631 230 642 210 621 212ZM211 315L231 320 242 306 222 302ZM663 211L683 215 695 199 674 194ZM263 310L284 314 295 300 274 296ZM715 207L736 217 747 204 726 193ZM316 305L337 310 348 295 327 290ZM768 217L789 231 800 220 779 207ZM368 301L389 309 400 295 379 287ZM820 234L841 247 852 236 831 224ZM421 308L442 326 453 316 432 297ZM473 332L494 333 505 312 484 317ZM74 328L95 332 106 320 85 315Z"/>
+<path class="t-curva" d="M830 225L831 224M808 226L810 222M831 224L831 224M810 222L812 212M465 326L483 317M483 317L483 316M69 327L69 320M69 320L64 311M506 311L506 310M513 307L512 303M525 298L524 289M530 288L529 282M535 276L535 275M506 310L506 309M512 303L512 298M524 289L523 283M529 282L529 278M535 275L535 274M568 259L566 255M578 256L575 247M586 243L584 240M566 255L564 250M575 247L572 240M584 240L583 237M162 319L162 317M162 317L162 314M625 231L621 225M636 221L633 216M621 225L617 219M633 216L630 211M238 311L235 308M235 308L234 304M290 307L285 303M285 303L280 297M781 226L788 219M788 219L791 215M824 237L826 234M826 234L830 225M450 318L452 316M433 319L438 312M423 310L424 309M452 316L452 316M438 312L442 307M424 309L433 298M489 333L481 327M500 322L494 318M481 327L485 317M494 318L496 314"/>
+<path class="t-maestra" d="M405 298L407 296M407 296L418 287M519 302L518 296M518 296L517 287M685 214L674 207M674 207L668 204M729 213L746 204M746 204L747 204M344 299L341 297M341 297L327 290M383 307L391 306M847 241L851 236M851 236L851 236"/>
+<path class="t-cara" d="M526 297L547 285 558 262 537 273ZM126 325L147 330 158 318 137 313ZM578 256L599 253 610 232 589 235ZM179 323L200 328 211 315 190 310ZM631 230L652 231 663 211 642 210ZM231 320L252 324 263 310 242 306ZM683 215L704 223 715 207 695 199ZM284 314L305 319 316 305 295 300ZM736 217L757 230 768 217 747 204ZM337 310L357 315 368 301 348 295ZM789 231L809 246 820 234 800 220ZM389 309L410 320 421 308 400 295ZM442 326L462 344 473 332 453 316ZM42 337L63 340 74 328 53 324ZM494 333L515 322 526 297 505 312ZM95 332L115 337 126 325 106 320ZM547 285L567 278 578 256 558 262ZM147 330L168 335 179 323 158 318ZM599 253L620 252 631 230 610 232ZM200 328L220 333 231 320 211 315ZM652 231L672 235 683 215 663 211Z"/>
+<path class="t-curva" d="M532 294L531 291M539 290L538 284M545 286L544 277M557 263L557 262M531 291L530 288M538 284L535 276M544 277L542 270M557 262L557 262M578 256L578 256M592 254L589 248M609 233L609 233M578 256L578 256M589 248L586 243M609 233L609 232M646 231L640 225M658 220L654 216M640 225L636 221M654 216L648 211M247 323L241 317M241 317L238 311M305 319L295 311M295 311L290 307M749 226L763 217M763 217L765 216M797 237L802 232M802 232L808 226M454 337L463 330M444 328L445 327M463 330L465 326M445 327L450 318M70 333L70 329M70 329L69 327M500 330L499 327M507 326L506 320M514 322L512 313M525 299L525 298M499 327L500 322M506 320L506 311M512 313L513 307M525 298L525 298M565 279L562 271M572 269L570 264M562 271L557 263M570 264L568 259M164 334L161 327M161 327L162 319M622 248L616 241M628 235L627 233M616 241L609 233M627 233L625 231M676 229L666 224M666 224L658 220"/>
+<path class="t-maestra" d="M551 275L551 270M551 270L550 266M603 247L599 241M599 241L595 234M708 217L688 214M688 214L685 214M364 306L358 304M358 304L344 299M405 298L391 306M520 311L519 306M519 306L519 302M555 282L553 279M553 279L551 275M608 253L605 249M605 249L603 247"/>
+<path class="t-cara" d="M252 324L273 329 284 314 263 310ZM704 223L725 233 736 217 715 207ZM305 319L325 324 337 310 316 305ZM757 230L778 245 789 231 768 217ZM357 315L378 322 389 309 368 301ZM809 246L830 259 841 247 820 234ZM410 320L431 337 442 326 421 308ZM462 344L483 352 494 333 473 332ZM63 340L84 344 95 332 74 328ZM515 322L536 308 547 285 526 297ZM115 337L136 342 147 330 126 325ZM567 278L588 275 599 253 578 256ZM168 335L189 340 200 328 179 323ZM620 252L641 253 652 231 631 230ZM220 333L241 338 252 324 231 320ZM672 235L693 242 704 223 683 215ZM273 329L294 333 305 319 284 314ZM725 233L746 246 757 230 736 217ZM325 324L346 329 357 315 337 310ZM778 245L798 259 809 246 789 231ZM378 322L399 333 410 320 389 309Z"/>
+<path class="t-curva" d="M724 233L725 233M305 319L305 319M305 319L305 319M766 237L775 231M775 231L781 226M813 248L815 246M815 246L824 237M423 330L428 323M411 321L412 320M428 323L433 319M412 320L423 310M492 336L489 335M489 335L489 333M70 342L71 338M71 338L70 333M528 313L527 308M534 309L533 300M540 299L539 293M546 287L546 286M527 308L525 299M533 300L532 294M539 293L539 290M546 286L545 286M577 277L574 273M590 272L584 265M596 259L594 257M574 273L572 269M584 265L578 256M594 257L592 254M627 252L624 249M644 247L636 241M650 234L649 233M624 249L622 248M636 241L628 235M649 233L646 231M250 326L249 325M249 325L247 323M698 233L684 230M684 230L676 229M743 245L748 243M749 226L725 233M796 258L803 253M781 247L785 245M785 245L797 237M395 331L404 326"/>
+<path class="t-maestra" d="M729 213L708 217M383 307L364 306M829 259L836 253M521 318L521 315M521 315L520 311"/>
+<path class="t-cara" d="M431 337L451 356 462 344 442 326ZM31 350L52 353 63 340 42 337ZM483 352L504 344 515 322 494 333ZM84 344L104 349 115 337 95 332ZM536 308L556 300 567 278 547 285ZM136 342L157 347 168 335 147 330ZM588 275L609 274 620 252 599 253ZM189 340L209 346 220 333 200 328ZM641 253L661 256 672 235 652 231ZM241 338L262 343 273 329 252 324ZM693 242L714 252 725 233 704 223ZM294 333L314 338 325 324 305 319ZM746 246L766 260 778 245 757 230ZM346 329L367 336 378 322 357 315ZM798 259L819 273 830 259 809 246ZM399 333L419 349 431 337 410 320ZM451 356L472 368 483 352 462 344ZM52 353L73 357 84 344 63 340ZM504 344L525 331 536 308 515 322ZM104 349L125 354 136 342 115 337ZM556 300L577 297 588 275 567 278Z"/>
+<path class="t-curva" d="M443 348L450 341M434 340L435 338M450 341L454 337M435 338L444 328M492 348L491 344M502 345L499 337M508 335L507 329M515 322L514 322M491 344L492 336M499 337L500 330M507 329L507 326M514 322L514 322M543 306L542 302M552 302L549 295M566 282L565 280M542 302L540 299M549 295L546 287M565 280L565 279M165 338L164 336M164 336L164 334M592 275L591 273M610 273L601 265M591 273L590 272M601 265L596 259M662 256L648 249M669 243L663 240M648 249L644 247M663 240L650 234M265 339L257 333M257 333L250 326M707 249L716 249M724 233L698 233M321 329L317 326M317 326L305 319M759 255L774 250M766 237L748 243M813 248L803 253M410 341L417 335M417 335L423 330M411 321L404 326M71 357L71 348M71 348L70 342M509 341L509 339M515 337L515 331M528 323L528 317M534 311L534 310M509 339L508 335M515 331L515 322M528 317L528 313M534 310L534 309M577 297L571 289M583 285L581 281M571 289L566 282M581 281L577 277"/>
+<path class="t-maestra" d="M559 294L557 288M557 288L555 282M616 261L612 257M612 257L608 253M812 268L828 259M828 259L829 259M454 358L483 352M522 332L521 324M521 324L521 318M563 299L561 297M561 297L559 294"/>
+<path class="t-cara" d="M157 347L178 353 189 340 168 335ZM609 274L630 275 641 253 620 252ZM209 346L230 351 241 338 220 333ZM661 256L682 263 693 242 672 235ZM262 343L283 348 294 333 273 329ZM714 252L735 264 746 246 725 233ZM314 338L335 344 346 329 325 324ZM766 260L787 275 798 259 778 245ZM367 336L388 346 399 333 378 322ZM419 349L440 369 451 356 431 337ZM20 363L41 366 52 353 31 350ZM472 368L493 364 504 344 483 352ZM73 357L93 361 104 349 84 344ZM525 331L545 322 556 300 536 308ZM125 354L146 359 157 347 136 342ZM577 297L598 297 609 274 588 275ZM178 353L198 359 209 346 189 340ZM630 275L650 279 661 256 641 253ZM230 351L251 356 262 343 241 338ZM682 263L703 272 714 252 693 242ZM283 348L303 353 314 338 294 333Z"/>
+<path class="t-curva" d="M179 351L168 345M168 345L165 338M612 274L610 273M637 259L634 257M610 273L610 273M634 257L627 252M683 261L663 256M690 248L684 246M663 256L662 256M684 246L669 243M276 346L268 341M268 341L265 339M730 262L737 261M743 245L716 249M340 338L331 334M331 334L321 329M775 266L791 259M791 259L796 258M781 247L774 250M373 339L386 334M386 334L395 331M431 360L438 353M422 351L423 350M438 353L443 348M423 350L434 340M494 362L491 354M502 348L501 346M491 354L492 348M501 346L502 345M530 329L529 326M538 325L537 319M546 320L545 312M553 307L552 304M529 326L528 323M537 319L534 311M545 312L543 306M552 304L552 302M596 297L588 289M603 285L599 281M588 289L583 285M599 281L592 275M189 356L180 352M180 352L179 351M656 268L648 264M648 264L637 259M708 263L687 261M687 261L683 261M707 249L690 248"/>
+<path class="t-maestra" d="M631 272L622 265M622 265L616 261M440 368L442 367M482 366L480 362M480 362L483 352M645 278L634 273M634 273L631 272"/>
+<path class="t-cara" d="M735 264L755 278 766 260 746 246ZM335 344L356 350 367 336 346 329ZM787 275L808 289 819 273 798 259ZM388 346L408 362 419 349 399 333ZM440 369L461 382 472 368 451 356ZM41 366L61 370 73 357 52 353ZM493 364L514 352 525 331 504 344ZM93 361L114 366 125 354 104 349ZM545 322L566 318 577 297 556 300ZM146 359L167 365 178 353 157 347ZM598 297L619 298 630 275 609 274ZM198 359L219 364 230 351 209 346ZM650 279L671 285 682 263 661 256ZM251 356L272 362 283 348 262 343ZM703 272L724 284 735 264 714 252ZM303 353L324 358 335 344 314 338ZM755 278L776 292 787 275 766 260ZM356 350L377 360 388 346 367 336ZM408 362L429 381 440 369 419 349Z"/>
+<path class="t-curva" d="M748 273L760 270M759 255L737 261M362 342L352 340M352 340L340 338M806 287L810 286M408 361L409 361M395 352L401 347M401 347L410 341M457 379L466 375M71 359L71 358M71 358L71 357M494 363L494 363M501 359L501 356M508 355L508 348M515 350L515 341M494 363L494 362M501 356L502 348M508 348L509 341M515 341L515 337M547 321L547 321M560 319L557 313M577 298L577 297M547 321L546 320M557 313L553 307M577 297L577 297M619 296L609 289M625 284L621 281M609 289L603 285M621 281L612 274M677 274L667 271M667 271L656 268M281 349L280 348M280 348L276 346M711 277L728 276M730 262L708 263M775 266L760 270M373 339L362 342M418 370L424 365M424 365L431 360M422 351L409 361"/>
+<path class="t-maestra" d="M790 277L796 274M796 274L812 268M454 358L442 367M522 336L522 334M522 334L522 332M570 311L567 305M567 305L563 299M764 284L785 278M427 379L440 368M440 368L440 368"/>
+<path class="t-cara" d="M461 382L482 381 493 364 472 368ZM61 370L82 374 93 361 73 357ZM514 352L534 342 545 322 525 331ZM114 366L135 372 146 359 125 354ZM566 318L587 318 598 297 577 297ZM167 365L187 371 198 359 178 353ZM619 298L639 302 650 279 630 275ZM219 364L240 370 251 356 230 351ZM671 285L692 294 703 272 682 263ZM272 362L292 367 303 353 283 348ZM724 284L744 296 755 278 735 264ZM324 358L345 364 356 350 335 344ZM776 292L797 305 808 289 787 275ZM377 360L397 376 408 362 388 346ZM429 381L450 396 461 382 440 369ZM482 381L502 370 514 352 493 364ZM82 374L103 379 114 366 93 361ZM534 342L555 338 566 318 545 322ZM135 372L156 378 167 365 146 359ZM587 318L608 320 619 298 598 297Z"/>
+<path class="t-curva" d="M465 382L465 380M465 380L466 375M75 373L73 367M73 367L71 359M515 351L515 351M531 344L530 336M539 334L538 328M515 351L515 350M530 336L530 329M538 328L538 325M591 311L585 306M597 298L597 297M585 306L577 298M597 297L596 297M198 359L196 359M196 359L189 356M626 299L621 297M644 293L635 288M621 297L619 296M635 288L625 284M701 277L694 276M694 276L677 274M298 360L292 356M292 356L281 349M748 273L728 276M781 295L799 289M799 289L806 287M392 371L408 362M379 361L381 360M408 362L408 361M381 360L395 352M441 389L453 382M453 382L457 379M490 377L490 373M497 373L498 366M505 366L507 358M490 373L494 363M498 366L501 359M507 358L508 355M542 341L540 337M555 338L551 330M563 324L561 322M540 337L539 334M551 330L547 321M561 322L560 319M603 320L594 314M613 309L607 305M594 314L591 311M607 305L597 298"/>
+<path class="t-maestra" d="M482 380L480 371M480 371L482 366M523 347L523 343M523 343L522 336M578 318L573 314M573 314L570 311M650 280L649 280M649 280L645 278M677 287L694 290M732 289L750 286M790 277L785 278M482 381L482 380M482 380L482 380"/>
+<path class="t-cara" d="M187 371L208 378 219 364 198 359ZM639 302L660 307 671 285 650 279ZM240 370L261 376 272 362 251 356ZM692 294L713 304 724 284 703 272ZM292 367L313 372 324 358 303 353ZM744 296L765 310 776 292 755 278ZM345 364L366 375 377 360 356 350ZM397 376L418 395 429 381 408 362ZM450 396L471 396 482 381 461 382ZM502 370L523 360 534 342 514 352ZM103 379L124 385 135 372 114 366ZM555 338L576 338 587 318 566 318ZM156 378L176 384 187 371 167 365ZM608 320L628 323 639 302 619 298ZM208 378L229 384 240 370 219 364ZM660 307L681 315 692 294 671 285ZM261 376L281 381 292 367 272 362ZM713 304L733 316 744 296 724 284ZM313 372L334 379 345 364 324 358Z"/>
+<path class="t-curva" d="M217 366L214 366M214 366L198 359M664 299L652 295M652 295L644 293M712 304L713 304M711 277L701 277M316 369L305 363M305 363L298 360M751 300L773 296M354 369L374 364M403 381L407 377M407 377L418 370M463 396L462 390M462 390L465 382M505 369L505 368M513 365L513 360M530 349L531 345M505 368L505 366M513 360L515 351M531 345L531 344M576 338L568 330M568 330L563 324M631 318L620 313M638 305L635 304M620 313L613 309M635 304L626 299M237 374L231 372M231 372L217 366M687 303L675 301M675 301L664 299M741 302L715 304M715 304L713 304M339 372L322 370M322 370L316 369"/>
+<path class="t-maestra" d="M670 286L669 286M669 286L650 280M720 290L705 290M705 290L694 290M764 284L750 286M412 389L425 381M425 381L427 379M521 361L522 353M522 353L523 347M583 324L581 322M581 322L578 318M677 287L670 286M732 289L720 290"/>
+<path class="t-cara" d="M765 310L786 322 797 305 776 292ZM366 375L386 391 397 376 377 360ZM418 395L439 409 450 396 429 381ZM471 396L491 385 502 370 482 381ZM523 360L544 357 555 338 534 342ZM124 385L144 391 156 378 135 372ZM576 338L597 341 608 320 587 318ZM176 384L197 391 208 378 187 371ZM628 323L649 329 660 307 639 302ZM229 384L250 389 261 376 240 370ZM681 315L702 325 713 304 692 294ZM281 381L302 387 313 372 292 367ZM733 316L754 328 765 310 744 296ZM334 379L355 390 366 375 345 364ZM386 391L407 410 418 395 397 376ZM439 409L460 408 471 396 450 396Z"/>
+<path class="t-curva" d="M769 312L796 306M781 295L773 296M385 390L388 389M373 380L384 375M384 375L392 371M379 361L374 364M424 399L429 395M429 395L441 389M483 390L486 383M491 386L496 376M486 383L490 377M496 376L497 373M532 359L531 355M545 355L543 347M555 339L555 339M531 355L530 349M543 347L542 341M555 339L555 338M576 338L576 338M607 322L605 321M576 338L576 338M605 321L603 320M651 325L636 319M658 312L654 310M636 319L631 318M654 310L638 305M255 382L247 379M247 379L237 374M683 316L705 318M712 304L687 303M734 316L763 313M751 300L741 302M352 389L356 388M354 369L339 372M405 408L412 404M403 381L388 389M456 408L461 400M461 400L463 396"/>
+<path class="t-maestra" d="M475 393L476 391M476 391L482 381M599 336L591 330M591 330L583 324M395 399L405 394M405 394L412 389"/>
+<path class="t-cara" d="M491 385L512 376 523 360 502 370ZM544 357L565 357 576 338 555 338ZM144 391L165 397 176 384 156 378ZM597 341L617 344 628 323 608 320ZM197 391L218 397 229 384 208 378ZM649 329L670 336 681 315 660 307ZM250 389L270 395 281 381 261 376ZM702 325L722 335 733 316 713 304ZM302 387L323 394 334 379 313 372ZM754 328L775 340 786 322 765 310ZM355 390L375 408 386 391 366 375ZM407 410L428 422 439 409 418 395ZM460 408L480 398 491 385 471 396ZM512 376L533 373 544 357 523 360ZM565 357L585 360 597 341 576 338ZM165 397L186 404 197 391 176 384ZM617 344L638 349 649 329 628 323Z"/>
+<path class="t-curva" d="M499 382L501 378M508 378L510 370M501 378L505 369M510 370L513 365M546 357L546 356M567 354L561 347M546 356L545 355M561 347L555 339M624 331L619 328M619 328L607 322M673 329L656 326M680 316L679 316M656 326L651 325M679 316L658 312M273 391L262 386M262 386L255 382M715 332L725 331M733 317L731 317M731 317L705 318M755 329L785 324M769 312L763 313M365 399L383 391M383 391L385 390M373 380L356 388M425 420L435 414M424 399L412 404M474 401L480 394M489 388L491 386M480 394L483 390M491 386L491 386M532 373L532 364M532 364L532 359M573 358L568 355M591 350L586 346M568 355L567 354M586 346L576 338M644 338L636 335M636 335L624 331"/>
+<path class="t-maestra" d="M519 367L520 363M520 363L521 361M616 344L603 337M603 337L599 336M466 405L469 402M469 402L475 393M518 375L518 373M518 373L519 367"/>
+<path class="t-cara" d="M218 397L239 403 250 389 229 384ZM670 336L691 345 702 325 681 315ZM270 395L291 401 302 387 281 381ZM722 335L743 346 754 328 733 316ZM323 394L344 407 355 390 334 379ZM375 408L396 426 407 410 386 391ZM428 422L449 419 460 408 439 409ZM480 398L501 390 512 376 491 385ZM533 373L554 375 565 357 544 357ZM585 360L606 364 617 344 597 341ZM186 404L207 410 218 397 197 391ZM638 349L659 356 670 336 649 329ZM239 403L259 409 270 395 250 389ZM691 345L711 354 722 335 702 325ZM291 401L312 411 323 394 302 387ZM743 346L764 357 775 340 754 328ZM344 407L364 426 375 408 355 390Z"/>
+<path class="t-curva" d="M698 332L686 330M686 330L673 329M683 316L680 316M294 398L277 393M277 393L273 391M741 345L744 345M754 329L750 329M750 329L725 331M734 316L733 317M343 407L344 407M325 396L340 392M340 392L352 389M386 417L401 410M401 410L405 408M430 421L431 420M444 420L455 410M431 420L435 414M455 410L456 408M482 398L483 397M491 394L494 389M500 391L506 381M483 397L489 388M494 389L499 382M506 381L508 378M556 371L550 364M550 364L546 357M609 359L598 354M598 354L591 350M666 343L658 341M658 341L644 338M694 346L716 347M715 332L698 332M321 397L307 398M307 398L294 398M774 342L760 343M760 343L744 345M755 329L754 329M364 425L365 425M365 399L344 407"/>
+<path class="t-maestra" d="M376 408L376 408M376 408L395 399M617 345L617 345M617 345L616 344M354 416L375 408"/>
+<path class="t-cara" d="M396 426L417 433 428 422 407 410ZM449 419L469 409 480 398 460 408ZM501 390L522 388 533 373 512 376ZM554 375L574 378 585 360 565 357ZM606 364L627 369 638 349 617 344ZM207 410L227 416 239 403 218 397ZM659 356L680 364 691 345 670 336ZM259 409L280 416 291 401 270 395ZM711 354L732 364 743 346 722 335ZM312 411L333 426 344 407 323 394ZM364 426L385 441 396 426 375 408ZM417 433L438 428 449 419 428 422ZM469 409L490 403 501 390 480 398ZM522 388L543 390 554 375 533 373Z"/>
+<path class="t-curva" d="M402 428L408 424M408 424L425 420M462 413L470 405M470 405L474 401M532 374L532 374M532 374L532 373M561 376L557 373M582 366L578 363M557 373L556 371M578 363L573 358M628 367L612 361M612 361L609 359M690 346L688 346M688 346L666 343M741 345L716 347M316 414L340 408M340 408L343 407M325 396L321 397M378 435L395 428M386 417L365 425M419 433L421 432M430 430L442 422M421 432L430 421M442 422L444 420M470 409L471 408M480 406L485 400M491 402L499 391M471 408L482 398M485 400L491 394M499 391L500 391M540 390L535 383M535 383L532 374"/>
+<path class="t-maestra" d="M454 416L457 413M457 413L466 405M515 389L516 383M516 383L518 375M636 352L634 351M634 351L617 345M667 359L681 361M727 362L734 362M329 424L335 422M376 408L375 408"/>
+<path class="t-cara" d="M574 378L595 382 606 364 585 360ZM627 369L648 375 659 356 638 349ZM227 416L248 423 259 409 239 403ZM680 364L700 372 711 354 691 345ZM280 416L301 429 312 411 291 401ZM732 364L753 374 764 357 743 346ZM333 426L353 444 364 426 344 407ZM385 441L406 443 417 433 396 426ZM438 428L458 418 469 409 449 419ZM490 403L511 402 522 388 501 390ZM543 390L563 394 574 378 554 375ZM595 382L616 387 627 369 606 364ZM648 375L668 382 680 364 659 356ZM248 423L269 433 280 416 259 409ZM700 372L721 381 732 364 711 354Z"/>
+<path class="t-curva" d="M599 375L590 371M590 371L582 366M649 373L630 368M630 368L628 367M694 346L690 346M285 419L309 416M351 442L355 441M341 433L362 426M362 426L364 425M403 443L409 440M402 428L395 428M448 423L456 417M456 419L467 411M456 417L462 413M490 403L490 402M490 402L491 402M571 384L567 381M567 381L561 376M618 383L605 378M605 378L599 375M671 377L651 373M651 373L649 373M250 424L277 421M718 380L722 380"/>
+<path class="t-maestra" d="M658 358L656 357M656 357L636 352M706 363L688 361M688 361L681 361M762 359L750 360M750 360L734 362M354 416L335 422M440 427L441 426M441 426L454 416M510 402L512 393M512 393L515 389M667 359L658 358M727 362L706 363"/>
+<path class="t-cara" d="M301 429L322 446 333 426 312 411ZM353 444L374 454 385 441 364 426ZM406 443L427 435 438 428 417 433ZM458 418L479 414 490 403 469 409ZM511 402L532 405 543 390 522 388ZM563 394L584 399 595 382 574 378ZM616 387L637 392 648 375 627 369ZM668 382L689 389 700 372 680 364ZM269 433L290 448 301 429 280 416ZM721 381L742 390 753 374 732 364ZM322 446L342 462 353 444 333 426ZM374 454L395 451 406 443 385 441ZM427 435L447 427 458 418 438 428Z"/>
+<path class="t-curva" d="M315 440L327 437M316 414L309 416M378 435L355 441M414 440L423 435M419 433L409 440M423 435L430 430M467 416L471 412M479 414L488 405M470 409L467 411M471 412L480 406M541 393L540 391M540 391L540 390M588 393L578 388M578 388L571 384M638 390L622 385M622 385L618 383M695 380L681 378M681 378L671 377M289 447L290 447M285 419L277 421M749 379L728 380M728 380L722 380M340 460L344 458M326 450L342 445M342 445L351 442M341 433L327 437M386 452L403 444M403 444L403 443M431 433L436 430M440 429L453 421M436 430L448 423M453 421L456 419"/>
+<path class="t-maestra" d="M303 431L317 427M317 427L329 424M423 436L434 430M275 437L299 432M440 427L434 430"/>
+<path class="t-cara" d="M479 414L500 415 511 402 490 403ZM532 405L552 410 563 394 543 390ZM584 399L605 404 616 387 595 382ZM637 392L657 399 668 382 648 375ZM689 389L710 397 721 381 700 372ZM290 448L310 466 322 446 301 429ZM342 462L363 465 374 454 353 444ZM395 451L416 441 427 435 406 443ZM447 427L468 425 479 414 458 418ZM500 415L521 420 532 405 511 402ZM552 410L573 415 584 399 563 394ZM605 404L626 409 637 392 616 387Z"/>
+<path class="t-curva" d="M490 403L488 405M556 404L548 400M548 400L541 393M606 402L593 396M593 396L588 393M660 395L642 391M642 391L638 390M718 380L695 380M310 466L311 466M300 457L319 451M315 440L290 447M351 463L362 457M362 457L344 458M397 450L400 448M413 442L420 439M400 448L414 440M450 426L452 424M467 425L479 414M452 424L467 416M479 414L479 414M574 414L560 407M560 407L556 404M626 409L609 402M609 402L606 402"/>
+<path class="t-maestra" d="M509 404L509 403M509 403L510 402M303 431L299 432M405 446L418 439M418 439L423 436M517 419L510 412M510 412L509 404"/>
+<path class="t-cara" d="M657 399L678 406 689 389 668 382ZM710 397L731 405 742 390 721 381ZM310 466L331 476 342 462 322 446ZM363 465L384 457 395 451 374 454ZM416 441L436 435 447 427 427 435ZM468 425L489 428 500 415 479 414ZM521 420L541 425 552 410 532 405ZM573 415L594 420 605 404 584 399ZM626 409L646 415 657 399 637 392ZM678 406L699 413 710 397 689 389ZM331 476L352 473 363 465 342 462Z"/>
+<path class="t-curva" d="M683 399L667 396M667 396L660 395M721 402L733 402M340 460L311 466M326 450L319 451M370 462L380 458M379 459L391 453M380 458L386 452M423 439L430 434M434 436L443 430M431 433L420 439M430 434L440 429M579 416L575 414M575 414L574 414M631 411L626 409M626 409L626 409M707 401L700 400M700 400L683 399M341 475L355 468M355 468L351 463"/>
+<path class="t-cara" d="M384 457L405 448 416 441 395 451ZM436 435L457 436 468 425 447 427ZM489 428L510 433 521 420 500 415ZM541 425L562 430 573 415 552 410ZM594 420L615 425 626 409 605 404ZM646 415L667 421 678 406 657 399ZM699 413L720 420 731 405 710 397ZM352 473L373 462 384 457 363 465ZM405 448L425 445 436 435 416 441ZM457 436L478 441 489 428 468 425ZM510 433L530 439 541 425 521 420Z"/>
+<path class="t-curva" d="M395 452L410 444M404 448L406 447M397 450L391 453M410 444L413 442M454 436L465 426M450 426L443 430M465 426L467 425M721 402L707 401M353 472L355 471M361 468L373 462M355 471L370 462M373 462L379 459M418 446L429 438M423 439L406 447M429 438L434 436"/>
+<path class="t-maestra" d="M387 455L391 453M391 453L405 446M519 421L517 420M517 420L517 419M369 465L379 459M537 431L529 428M529 428L519 421"/>
+<path class="t-cara" d="M562 430L583 435 594 420 573 415ZM615 425L635 430 646 415 626 409ZM667 421L688 427 699 413 678 406ZM373 462L393 456 405 448 384 457ZM425 445L446 448 457 436 436 435ZM478 441L499 447 510 433 489 428ZM530 439L551 445 562 430 541 425ZM583 435L604 440 615 425 594 420ZM635 430L656 436 667 421 646 415ZM688 427L709 434 720 420 699 413Z"/>
+<path class="t-curva" d="M592 423L589 421M589 421L579 416M646 416L645 415M645 415L631 411M377 461L382 458M387 458L403 449M382 458L395 452M403 449L404 448M445 448L451 438M451 438L454 436M610 431L604 428M604 428L592 423M667 422L666 421M666 421L646 416M690 428L709 433"/>
+<path class="t-maestra" d="M387 455L379 459M555 439L545 435M545 435L537 431"/>
+<path class="t-cara" d="M393 456L414 456 425 445 405 448ZM446 448L467 454 478 441 457 436ZM499 447L519 453 530 439 510 433ZM551 445L572 450 583 435 562 430ZM604 440L624 445 635 430 615 425ZM656 436L677 441 688 427 667 421ZM414 456L435 460 446 448 425 445ZM467 454L488 460 499 447 478 441ZM519 453L540 459 551 445 530 439Z"/>
+<path class="t-curva" d="M401 456L406 451M406 451L418 446M628 440L619 435M619 435L610 431M688 427L688 427M688 427L667 422M444 450L444 449M444 449L445 448"/>
+<path class="t-maestra" d="M573 448L560 442M560 442L555 439"/>
+<path class="t-cara" d="M572 450L593 455 604 440 583 435ZM624 445L645 450 656 436 635 430ZM677 441L698 447 709 434 688 427ZM435 460L456 466 467 454 446 448ZM488 460L508 466 519 453 499 447ZM540 459L561 464 572 450 551 445ZM593 455L613 460 624 445 604 440ZM645 450L666 455 677 441 656 436Z"/>
+<path class="t-curva" d="M644 450L633 443M633 443L628 440M690 428L688 427M462 459L453 456M453 456L444 450"/>
+<path class="t-maestra" d="M580 452L575 449M575 449L573 448"/>
+<path class="t-cara" d="M456 466L476 473 488 460 467 454ZM508 466L529 472 540 459 519 453ZM561 464L582 469 593 455 572 450ZM613 460L634 464 645 450 624 445ZM666 455L687 460 698 447 677 441ZM476 473L497 479 508 466 488 460ZM529 472L550 478 561 464 540 459ZM582 469L602 474 613 460 593 455Z"/>
+<path class="t-curva" d="M485 462L479 462M479 462L462 459M645 451L644 450M644 450L644 450M508 466L508 466M508 466L485 462"/>
+<path class="t-maestra" d="M590 458L587 456M587 456L580 452M604 471L598 464M598 464L590 458"/>
+<path class="t-cara" d="M634 464L655 468 666 455 645 450ZM497 479L518 486 529 472 508 466ZM550 478L571 483 582 469 561 464ZM602 474L623 478 634 464 613 460ZM655 468L676 472 687 460 666 455Z"/>
+<path class="t-curva" d="M658 465L654 458M654 458L645 451M529 473L529 472M529 472L508 466M661 469L660 467M660 467L658 465"/>
+<path class="t-maestra" d="M607 474L606 473M606 473L604 471"/>
+<path class="t-cara" d="M518 486L539 491 550 478 529 472ZM571 483L591 487 602 474 582 469ZM623 478L644 481 655 468 634 464ZM539 491L559 496 571 483 550 478ZM591 487L612 491 623 478 602 474ZM644 481L665 485 676 472 655 468Z"/>
+<path class="t-curva" d="M546 482L542 480M542 480L529 473M560 496L552 488M552 488L546 482M665 485L664 476M664 476L661 469"/>
+<path class="t-maestra" d="M614 489L611 481M611 481L607 474"/>
+<path class="t-cara" d="M559 496L580 500 591 487 571 483ZM612 491L633 494 644 481 623 478ZM580 500L601 504 612 491 591 487ZM633 494L654 498 665 485 644 481Z"/>
+<path class="t-curva" d="M560 496L560 496M560 496L560 496"/>
+<path class="t-maestra" d="M614 491L614 490M614 490L614 489"/>
+<path class="t-cara" d="M601 504L622 507 633 494 612 491ZM622 507L642 511 654 498 633 494Z"/>
+<path class="t-maestra" d="M616 506L616 499M616 499L614 491"/>
+<path class="t-rio" d="M331 476 L340 471 L348 467 L357 462 L365 458 L373 454 L381 449 L389 445 L396 441 L404 436 L411 432 L418 428 L424 423 L430 419 L436 414 L442 409 L447 404 L452 399 L456 394 L460 388 L464 382 L468 376 L471 370 L473 364 L476 357 L478 351 L480 344 L481 337 L483 330 L484 323 L485 316 L485 310 L486 303 L486 296 L487 289 L487 283 L487 276 L488 270 L488 263 L489 257 L489 251 L490 245 L491 239 L492 233 L494 227 L495 222 L497 216 L499 211 L502 206 L505 201 L508 196 L511 191 L515 187 L519 182 L524 178 L529 174"/>
+<path class="t-pila" d="M432 334L432 342M468 329L468 358M503 324L503 345"/>
+<path class="t-via" d="M84 290 L89 292 L95 294 L100 296 L106 298 L111 300 L117 302 L123 304 L129 305 L135 307 L141 308 L147 309 L153 311 L159 312 L166 313 L172 314 L178 315 L185 315 L192 316 L198 317 L205 317 L211 318 L218 318 L225 318 L232 319 L238 319 L245 319 L252 319 L259 320 L266 320 L273 320 L279 320 L286 320 L293 320 L300 320 L307 320 L314 321 L321 321 L328 321 L335 322 L342 321 L349 321 L356 321 L363 321 L370 322 L377 322 L384 323 L391 324 L398 325 L405 327 L412 330 L419 330 L426 329 L433 328 L440 327 L447 326 L454 325 L461 324 L468 323 L476 322 L483 321 L490 320 L497 319 L504 318 L511 317 L518 316 L525 315 L532 314 L539 312 L546 308 L553 304 L560 301 L567 298 L574 295 L581 292 L588 290 L595 288 L602 287 L609 285 L616 284 L623 283 L630 282 L637 281 L644 281 L651 281 L658 281 L665 282 L671 283 L678 285 L685 286 L691 289 L698 291 L705 294 L711 297 L717 300 L724 304 L730 307 L736 309 L743 312 L749 315 L755 318 L761 321 L767 324 L772 327 L778 331 L765 340 L759 336 L754 333 L748 330 L743 327 L737 325 L731 322 L725 319 L720 317 L714 314 L708 310 L701 307 L695 304 L689 302 L683 299 L677 297 L670 296 L664 294 L657 293 L651 292 L644 292 L638 292 L631 292 L624 293 L618 294 L611 295 L604 296 L598 298 L591 300 L584 302 L577 304 L570 306 L564 309 L557 312 L550 316 L543 320 L536 324 L529 326 L522 327 L515 327 L508 328 L502 329 L495 330 L488 331 L481 332 L474 333 L467 334 L460 335 L453 336 L446 337 L439 339 L432 340 L425 341 L418 342 L411 341 L404 339 L397 337 L389 335 L382 334 L375 334 L368 333 L361 333 L354 333 L347 333 L340 333 L333 333 L326 333 L319 333 L312 332 L305 332 L298 332 L291 332 L284 331 L276 331 L269 331 L262 331 L255 331 L248 331 L241 331 L234 330 L227 330 L220 330 L213 329 L206 329 L199 328 L192 328 L185 327 L178 326 L172 326 L165 325 L158 324 L151 323 L144 321 L138 320 L131 319 L125 317 L118 315 L112 314 L106 312 L100 310 L94 308 L88 306 L82 303 L76 301 L71 299Z"/>
+<path class="t-eje" d="M77 294 L83 297 L88 299 L94 301 L100 303 L105 305 L111 307 L117 309 L124 310 L130 312 L136 313 L142 315 L149 316 L155 317 L162 318 L168 319 L175 320 L182 321 L188 322 L195 322 L202 323 L209 323 L216 324 L222 324 L229 324 L236 325 L243 325 L250 325 L257 325 L264 325 L271 325 L278 326 L285 326 L292 326 L299 326 L306 326 L313 326 L320 327 L327 327 L334 327 L341 327 L348 327 L355 327 L362 327 L369 327 L376 328 L383 329 L390 330 L397 331 L404 333 L411 335 L418 336 L425 335 L432 334 L439 333 L446 332 L453 331 L461 330 L468 329 L475 327 L482 326 L489 325 L496 324 L503 324 L510 323 L517 322 L524 321 L531 320 L538 318 L545 314 L552 310 L559 306 L565 303 L572 301 L579 298 L586 296 L593 294 L600 292 L607 291 L614 289 L621 288 L627 287 L634 287 L641 286 L648 287 L654 287 L661 288 L668 289 L674 290 L681 292 L687 294 L694 296 L700 299 L706 302 L713 305 L719 309 L725 312 L731 314 L737 317 L743 320 L749 323 L755 326 L760 329 L766 332 L771 335"/>
+<path class="t-marca" d="M91 285L64 303M134 300L113 320M188 310L175 332M240 313L232 336M295 314L289 337M357 316L353 339M413 324L410 347M469 317L466 340M533 308L528 331M591 285L582 307M647 275L635 298M709 289L691 310M761 313L737 332"/>
+<text class="t-abs" x="97" y="272" text-anchor="middle">K0+000</text>
+<text class="t-abs" x="296" y="300" text-anchor="middle">K0+100</text>
+<text class="t-abs" x="535" y="294" text-anchor="middle">K0+200</text>
+<text class="t-abs" x="766" y="300" text-anchor="middle">K0+300</text>
+<text class="t-etq" x="490" y="408" text-anchor="start">Puente</text>
+<g class="t-gnss"><path d="M692 189L699 159L706 189M699 159L699 190"/><path class="t-antena" d="M691 156h16"/><path class="t-senal" d="M685 145q14 -10 28 0M677 135q22 -15 44 0"/><text class="t-etq" x="699" y="125" text-anchor="middle">Base GNSS</text></g>
+</svg>
+<!-- terreno:fin -->
+      <figcaption>Ilustración: modelo de terreno con el eje de una vía, su abscisado y un puente.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <dl class="ficha">
+      <div><dt>Equipos</dt><dd>GNSS RTK, estación total y dron</dd></div>
+      <div><dt>Entregables</dt><dd>Planos DWG y PDF, puntos XYZ</dd></div>
+      <div><dt>Sistema</dt><dd translate="no">MAGNA-SIRGAS, Origen Nacional</dd></div>
+      <div><dt>Cobertura</dt><dd>Colombia</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="seccion" id="servicios" aria-labelledby="servicios-titulo">
+  <div class="container">
+    <div class="seccion-cabeza">
+      <h2 id="servicios-titulo">Servicios</h2>
+      <p>Trabajamos sobre todo en obras civiles. También en fincas y lotes, para personas y empresas.</p>
+    </div>
+
+    <article class="destacado">
+      <div class="destacado-texto">
+        <h3>Apoyo topográfico en obras civiles</h3>
+        <p>Acompañamos la obra de principio a fin: replanteo de ejes y niveles, control de cotas, cortes y llenos, y seguimiento del avance en vías, puentes y urbanismo.</p>
+        <ul class="lista">
+          <li>Replanteo de ejes, bordes y niveles</li>
+          <li>Secciones transversales y perfiles</li>
+          <li>Control de cotas y planos de obra construida</li>
+        </ul>
+        <a class="enlace" href="#cotizar" data-servicio="Apoyo topográfico en obras civiles">Cotizar obra civil</a>
       </div>
+      <figure class="destacado-figura">
+        <svg class="seccion-vial" viewBox="0 0 560 220" role="img" aria-labelledby="svTit">
+          <title id="svTit">Ilustración: sección transversal de una vía con corte a la izquierda y lleno a la derecha</title>
+          <path class="sv-reticula" d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M80 0V220M160 0V220M240 0V220M320 0V220M400 0V220M480 0V220"/>
+          <path class="sv-corte" d="M200 104 L220 124 L240 112 L180 100 Z"/>
+          <path class="sv-lleno" d="M340 124 L355 134 L300 122 Z"/>
+          <path class="sv-terreno" d="M0 95 L60 88 L120 92 L180 100 L240 112 L300 122 L360 135 L420 150 L480 160 L560 170"/>
+          <path class="sv-via" d="M200 104 L220 124 L340 124 L355 134"/>
+          <path class="sv-calzada" d="M236 124 H324"/>
+          <path class="sv-eje" d="M280 30 V170"/>
+          <text class="sv-etq" x="280" y="22" text-anchor="middle">Eje</text>
+          <text class="sv-etq" x="166" y="128" text-anchor="end">Corte</text>
+          <path class="sv-guia" d="M170 124 L206 112"/>
+          <text class="sv-etq" x="392" y="122">Lleno</text>
+          <path class="sv-guia" d="M388 118 L348 128"/>
+          <text class="sv-etq" x="280" y="150" text-anchor="middle">Calzada</text>
+          <text class="sv-etq sv-tenue" x="540" y="190" text-anchor="end">Terreno natural</text>
+        </svg>
+        <figcaption>Ilustración: sección transversal de una vía.</figcaption>
+      </figure>
+    </article>
+
+    <table class="registro">
+      <caption class="visually-hidden">Otros servicios</caption>
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Qué hacemos</th><th scope="col">Entregables</th><th scope="col"><span class="visually-hidden">Cotizar</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Levantamiento topográfico</th><td>Medimos linderos, construcciones, vías y cotas: el estado real del terreno.</td><td>Plano DWG georreferenciado y puntos XYZ</td><td><a class="enlace" href="#cotizar" data-servicio="Levantamiento topográfico">Cotizar<span class="visually-hidden"> levantamiento topográfico</span></a></td></tr>
+        <tr><th scope="row">Loteo y linderos</th><td>Dividimos el terreno en lotes y ubicamos los mojones en campo.</td><td>Plano de loteo con cuadro de áreas y coordenadas</td><td><a class="enlace" href="#cotizar" data-servicio="Loteo y linderos">Cotizar<span class="visually-hidden"> loteo y linderos</span></a></td></tr>
+        <tr><th scope="row">Curvas de nivel y volúmenes</th><td>Modelamos el terreno y calculamos cortes y llenos.</td><td>Curvas, perfiles, secciones y cálculo de volúmenes</td><td><a class="enlace" href="#cotizar" data-servicio="Curvas de nivel y volúmenes">Cotizar<span class="visually-hidden"> curvas de nivel y volúmenes</span></a></td></tr>
+        <tr><th scope="row">Fotogrametría</th><td>Vuelos de dron para áreas grandes o de difícil acceso.</td><td>Ortomosaico, modelo 3D y curvas de nivel</td><td><a class="enlace" href="#cotizar" data-servicio="Fotogrametría">Cotizar<span class="visually-hidden"> fotogrametría</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="seccion" id="equipos" aria-labelledby="equipos-titulo">
+  <div class="container">
+    <div class="seccion-cabeza">
+      <h2 id="equipos-titulo">Equipos</h2>
+      <p>Elegimos el equipo según el terreno y lo que necesitas recibir.</p>
+    </div>
+    <div class="equipos">
+      <article class="equipo">
+        <h3 class="equipo-nombre" translate="no">GNSS RTK</h3>
+        <p class="equipo-uso">Control y levantamientos</p>
+        <p>Ubica cada punto en tiempo real y amarra el proyecto al sistema oficial del país. Rinde en predios grandes.</p>
+      </article>
+      <article class="equipo">
+        <h3 class="equipo-nombre">Estación total</h3>
+        <p class="equipo-uso">Detalle y replanteo</p>
+        <p>Mide ángulos y distancias para levantamientos de detalle, poligonales, loteos y replanteo en obra.</p>
+      </article>
+      <article class="equipo">
+        <h3 class="equipo-nombre">Dron</h3>
+        <p class="equipo-uso">Fotogrametría</p>
+        <p>Fotos aéreas para generar ortomosaico, modelo 3D y curvas de nivel en áreas grandes o de difícil acceso.</p>
+      </article>
     </div>
   </div>
-</div>
+</section>
 
-<main id="main">
-
-  <!-- INICIO -->
-  <section class="hero" id="inicio" aria-label="Inicio">
-    <canvas id="heroScape" aria-hidden="true"></canvas>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <h1>Medimos el terreno.<br><span class="grad">Tú decides con certeza.</span></h1>
-      <p class="sub entra" style="--d:.1s"><strong>Topografía en Colombia.</strong> Levantamientos, loteos, fotogrametría y apoyo topográfico en vías, puentes y obras civiles. Planos DWG georreferenciados, listos para curaduría.</p>
-      <div class="hero-actions entra" style="--d:.2s">
-        <a class="btn primary" href="#cotizar">Solicitar cotización</a>
-        <a class="btn" href="#calculadora">Calcular el área de mi lote</a>
-      </div>
+<section class="banda" id="calcular" aria-labelledby="calcular-titulo">
+  <div class="container">
+    <div class="seccion-cabeza">
+      <h2 id="calcular-titulo">Calcula el área de tu lote</h2>
+      <p>Pega las coordenadas de los vértices en metros: Este y Norte, uno por línea.</p>
     </div>
-    <div class="readout" id="readout" aria-hidden="true"></div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section id="servicios">
-    <div class="wrap">
-      <div class="center">
-        <h2>Un servicio para cada etapa del proyecto.</h2>
-      </div>
-      <div class="svc-grid">
-        <div class="svc-list" role="tablist" aria-label="Servicios" id="svcList"></div>
-        <article class="svc-card glass">
-          <div class="cv-wrap">
-            <canvas class="cv svc-cv" id="svcCanvas" aria-hidden="true"></canvas>
-            <button class="ib cv-ib" id="svcReplay" type="button" aria-label="Repetir la animación" data-tip="Repetir"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
-          </div>
-          <div class="svc-extra" id="svcExtra"></div>
-          <h3 id="svcTitle"></h3>
-          <p class="svc-desc" id="svcDesc"></p>
-          <div class="specs">
-            <div><small>Equipos</small><span id="svcEq"></span></div>
-          </div>
-          <ul class="deliver" id="svcDeliver"></ul>
-          <div class="svc-actions">
-            <button class="btn primary" id="svcQuote" type="button">Cotizar este servicio</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRABAJOS -->
-  <section id="trabajos" style="padding-top:20px">
-    <div class="wrap">
-      <div class="center">
-        <h2>Lo que medimos.</h2>
-        <div class="chips" id="projChips" style="justify-content:center;margin-top:22px">
-          <button class="chip" type="button" aria-pressed="true" data-f="todos">Todos</button>
-          <button class="chip" type="button" aria-pressed="false" data-f="predios">Predios</button>
-          <button class="chip" type="button" aria-pressed="false" data-f="obra">Obras civiles</button>
-          <button class="chip" type="button" aria-pressed="false" data-f="modelos">Fotogrametría y modelos</button>
+    <div class="calc">
+      <div class="calc-entrada">
+        <label for="coordenadas">Coordenadas (Este, Norte)</label>
+        <textarea id="coordenadas" rows="8" spellcheck="false" autocomplete="off" aria-describedby="calc-ayuda calc-aviso">1000	1000
+1048,4	1008,2
+1052,9	1052,75
+1011,1	1061,3
+998,6	1040,4</textarea>
+        <p class="calc-ayuda" id="calc-ayuda">Sirve copiar de Excel o Civil 3D. Si la línea trae número de punto, lo saltamos.</p>
+        <div class="calc-botones">
+          <button class="boton boton-chico" type="button" data-calc="ejemplo">Cargar ejemplo</button>
+          <button class="boton boton-chico" type="button" data-calc="borrar">Borrar</button>
         </div>
       </div>
-      <div class="proj" id="projGrid"></div>
-      <p class="foot-note">Ilustraciones animadas de referencia. ¿Quieres ver trabajos reales? <a href="#" data-wa="Hola, quiero ver ejemplos de trabajos realizados.">Pídelos por WhatsApp</a>.</p>
-    </div>
-  </section>
-
-  <dialog id="pdlg" aria-labelledby="pdTitle">
-    <div class="d-in">
-      <div class="d-top"><small class="muted" id="pdTag"></small><button class="ib" type="button" id="pdClose" aria-label="Cerrar" data-tip="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <canvas class="cv" id="pdCanvas" aria-hidden="true"></canvas>
-      <h3 id="pdTitle"></h3>
-      <p class="muted" id="pdText"></p>
-      <ul id="pdList"></ul>
-      <div class="btn-row" style="margin-top:4px"><button class="btn primary" type="button" id="pdQuote">Cotizar este trabajo</button></div>
-    </div>
-  </dialog>
-
-  <!-- CALCULADORA -->
-  <section id="calculadora" style="padding-top:20px">
-    <div class="wrap">
-      <div class="center">
-        <h2>Calcula el área de tu lote.</h2>
-        <p class="lead">Es gratis: escribe o pega las coordenadas de los vértices.</p>
-      </div>
-      <div class="calc">
-        <div class="panel glass">
-          <div class="panel-head"><h3>Vértices</h3><span class="muted small">Coordenadas planas en metros</span></div>
-          <div class="vhead"><span>#</span><span>Este (m)</span><span>Norte (m)</span><span></span></div>
-          <div id="vtx"></div>
-          <div class="lnk-row">
-            <button class="lnk" id="vAdd" type="button">+ Vértice</button>
-            <button class="lnk" id="vExample" type="button">Cargar ejemplo</button>
-            <button class="lnk" id="vClear" type="button">Limpiar</button>
+      <div class="calc-salida">
+        <div class="calc-dibujo" aria-hidden="true"><svg id="calc-svg" viewBox="0 0 600 420"></svg></div>
+        <dl class="calc-cifras">
+          <div class="cifra cifra-area"><dt>Área</dt><dd><span class="num" id="r-area">2.655,41</span>&nbsp;m²</dd></div>
+          <div class="cifra"><dt>Hectáreas</dt><dd class="num" id="r-ha">0,2655</dd></div>
+          <div class="cifra"><dt>Perímetro</dt><dd><span class="num" id="r-per">201,31</span>&nbsp;m</dd></div>
+          <div class="cifra"><dt>Vértices</dt><dd class="num" id="r-n">5</dd></div>
+        </dl>
+        <p class="calc-aviso" id="calc-aviso" role="status" aria-live="polite"></p>
+        <details class="calc-lados">
+          <summary>Ver lados y azimuts</summary>
+          <div class="tabla-caja">
+            <table>
+              <thead><tr><th scope="col">Lado</th><th scope="col" class="num">Distancia (m)</th><th scope="col" class="num">Azimut</th></tr></thead>
+              <tbody id="r-lados"></tbody>
+            </table>
           </div>
-          <details class="import">
-            <summary>Pegar lista de coordenadas</summary>
-            <textarea id="vPaste" rows="5" aria-label="Lista de coordenadas" placeholder="Una línea por vértice: Este Norte&#10;1000.00 1000.00&#10;1048.40 1008.20&#10;1052.90 1052.75"></textarea>
-            <button class="lnk" id="vImport" type="button">Importar vértices</button>
-          </details>
-        </div>
-        <div class="panel glass">
-          <canvas class="cv calc-cv" id="calcCanvas" aria-label="Plano del lote con sus vértices"></canvas>
-          <p class="hint" id="calcHint">Arrastra los vértices del plano para moverlos. En el celular, edita las coordenadas en la lista.</p>
-          <div class="res-grid">
-            <div class="res"><small>Área</small><b><span id="rM2">0</span></b> <small style="display:inline">m²</small></div>
-            <div class="res"><small>Hectáreas</small><b id="rHa">0</b></div>
-            <div class="res"><small>Fanegadas (6 400 m²)</small><b id="rFan">0</b></div>
-            <div class="res"><small>Perímetro</small><b><span id="rPer">0</span></b> <small style="display:inline">m</small></div>
-          </div>
-          <div id="calcWarn" role="status" aria-live="polite"></div>
-          <table class="sides">
-            <thead><tr><th>Lado</th><th>Distancia (m)</th><th>Azimut</th></tr></thead>
-            <tbody id="sidesBody"></tbody>
-          </table>
-          <div class="act-row">
-            <button class="lnk" id="cCopy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copiar</button>
-            <button class="lnk" id="cCsv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>CSV</button>
-            <button class="btn primary sm" id="cQuote" type="button">Cotizar este levantamiento</button>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
-  </section>
+    <p class="calc-nota">Cálculo de referencia. El área para escrituras o licencias sale del levantamiento en campo.</p>
+    <p class="sin-js">La calculadora necesita JavaScript. Si lo tienes apagado, mándanos las coordenadas por WhatsApp y te decimos el área.</p>
+  </div>
+</section>
 
-  <!-- EQUIPOS -->
-  <section id="campo" style="padding-top:20px">
-    <div class="wrap">
-      <div class="center">
-        <h2>Del campo a la oficina, sin perder un punto.</h2>
-      </div>
-      <div class="bento">
-        <article class="tile w3 glass">
-          <h3>Equipos de alta precisión</h3>
-          <p>Elegimos el equipo según el terreno y lo que necesitas medir.</p>
-          <div class="equip" id="equip">
-            <button class="eq" type="button" aria-expanded="true"><span class="eq-h"><b>Estación total</b><i>Poligonales y replanteo</i></span><span class="eq-d">Mide ángulos y distancias para levantamientos de detalle, loteos y replanteo en obras civiles.</span></button>
-            <button class="eq" type="button" aria-expanded="false"><span class="eq-h"><b>GNSS RTK</b><i>Control y levantamientos</i></span><span class="eq-d">Ubica cada punto en tiempo real. Rinde en predios grandes y amarra el proyecto al sistema oficial del país.</span></button>
-            <button class="eq" type="button" aria-expanded="false"><span class="eq-h"><b>Dron</b><i>Fotogrametría</i></span><span class="eq-d">Toma fotos aéreas para generar ortomosaico, modelo 3D y curvas de nivel.</span></button>
-          </div>
-          <canvas class="eq-scape" id="eqScape" aria-hidden="true"></canvas>
-        </article>
-
-        <article class="tile w3 glass">
-          <h3>De nube de puntos a plano</h3>
-          <p>Cada punto es una medición en campo. Mueve la barra: con más puntos, el plano tiene más curvas y más detalle.</p>
-          <div class="compare" id="compare">
-            <canvas id="cmpBottom" aria-hidden="true"></canvas>
-            <canvas id="cmpTop" aria-hidden="true"></canvas>
-            <span class="lbl l">Curvas de nivel</span><span class="lbl r">Puntos medidos</span>
-            <div class="bar" id="cmpBar"></div><div class="knob">&#8596;</div>
-            <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Comparar curvas de nivel y puntos medidos">
-          </div>
-          <div class="cmp-ctl"><label class="sl"><span>Puntos medidos</span><input type="range" id="cmpDens" min="0" max="100" value="40" aria-label="Cantidad de puntos medidos"></label><span class="cmp-info" id="cmpInfo" aria-live="polite"></span></div>
-        </article>
-
-      </div>
+<section class="seccion" id="proceso" aria-labelledby="proceso-titulo">
+  <div class="container">
+    <div class="seccion-cabeza">
+      <h2 id="proceso-titulo">Cómo trabajamos</h2>
+      <p>Del primer mensaje al plano entregado.</p>
     </div>
-  </section>
+    <ol class="recorrido" role="list">
+      <li><span class="recorrido-n">1</span><h3>Alcance</h3><p>Nos cuentas dónde está el predio, el área y el trámite. Te enviamos valor y plazo.</p></li>
+      <li><span class="recorrido-n">2</span><h3>Campo</h3><p>Medimos con GNSS RTK, estación total o dron, según el terreno.</p></li>
+      <li><span class="recorrido-n">3</span><h3>Oficina</h3><p>Procesamos los datos, calculamos y dibujamos el plano.</p></li>
+      <li><span class="recorrido-n">4</span><h3>Entrega</h3><p>Plano en DWG y PDF, georreferenciado en <span translate="no">MAGNA-SIRGAS</span>.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <!-- PROCESO -->
-  <section id="proceso" style="padding-top:20px">
-    <div class="wrap">
-      <div class="center">
-        <h2>Cómo trabajamos.</h2>
-      </div>
-      <div class="steps" id="steps">
-        <div class="bar"></div>
-        <button class="step glass" type="button" aria-expanded="true"><span class="node">1</span><h3>Alcance</h3><span class="t">Revisamos el predio, los documentos y lo que necesitas medir.</span><span class="more"><b>Tú:</b> ubicación, escritura o folio y plano previo si existe.<br><b>Recibes:</b> cotización y plazo.</span></button>
-        <button class="step glass" type="button" aria-expanded="false"><span class="node">2</span><h3>Campo</h3><span class="t">Amarramos a puntos de control y levantamos el terreno.</span><span class="more"><b>Tú:</b> acceso al predio y un contacto en sitio.<br><b>Recibes:</b> aviso de fecha y hora de la visita.</span></button>
-        <button class="step glass" type="button" aria-expanded="false"><span class="node">3</span><h3>Procesamiento</h3><span class="t">Ajustamos las medidas, generamos la superficie y dibujamos.</span><span class="more"><b>Tú:</b> estar disponible por si surge una duda.<br><b>Recibes:</b> revisión del cierre y ajuste de coordenadas.</span></button>
-        <button class="step glass" type="button" aria-expanded="false"><span class="node">4</span><h3>Entrega</h3><span class="t">Te enviamos los planos y resolvemos tus dudas.</span><span class="more"><b>Tú:</b> revisas y nos cuentas si falta algo.<br><b>Recibes:</b> planos DWG y archivos digitales.</span></button>
-      </div>
+<section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
+  <div class="container preguntas-grilla">
+    <div class="seccion-cabeza seccion-cabeza-sola">
+      <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
     </div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section id="faq" style="padding-top:20px">
-    <div class="wrap">
-      <div class="center">
-        <h2>Lo que más nos preguntan.</h2>
-      </div>
-      <div class="faq" id="faqList">
-        <div class="q"><button type="button" aria-expanded="false">¿Qué necesito para pedir una cotización?<span class="pl" aria-hidden="true">+</span></button><div class="a"><div><p>La ubicación del predio (municipio y vereda o barrio), el área aproximada y para qué necesitas el trabajo. Si tienes escritura, folio de matrícula o un plano anterior, mejor.</p></div></div></div>
-        <div class="q"><button type="button" aria-expanded="false">¿Cuánto cuesta y cuánto se demora?<span class="pl" aria-hidden="true">+</span></button><div class="a"><div><p>Depende del área, el acceso y lo que necesites recibir. Por eso cotizamos cada trabajo: completa el formulario y te enviamos el valor y el tiempo de entrega.</p></div></div></div>
-        <div class="q"><button type="button" aria-expanded="false">¿En qué sistema de coordenadas entregan?<span class="pl" aria-hidden="true">+</span></button><div class="a"><div><p>En MAGNA-SIRGAS (Origen Nacional, EPSG:9377) o en el sistema que pida tu proyecto o la entidad que lo revisa.</p></div></div></div>
-        <div class="q"><button type="button" aria-expanded="false">¿Los planos sirven para licencias o escrituras?<span class="pl" aria-hidden="true">+</span></button><div class="a"><div><p>Sí. Cuéntanos el trámite y confirmamos qué debe incluir el plano antes de salir a campo.</p></div></div></div>
-        <div class="q"><button type="button" aria-expanded="false">¿En qué zonas trabajan?<span class="pl" aria-hidden="true">+</span></button><div class="a"><div><p>Trabajamos en Colombia, también en fincas y zonas rurales de difícil acceso. Escríbenos con la ubicación del predio y te confirmamos.</p></div></div></div>
-      </div>
+    <div class="preguntas">
+      <details>
+        <summary><h3>¿Cuánto cuesta y cuánto se demora?</h3></summary>
+        <p>Depende del área, del acceso y de lo que necesites recibir. Por eso cotizamos cada trabajo: escríbenos y te mandamos el valor y el tiempo de entrega.</p>
+      </details>
+      <details>
+        <summary><h3>¿Qué necesito para pedir una cotización?</h3></summary>
+        <p>La ubicación del predio (municipio y vereda o barrio), el área aproximada y para qué es el trabajo. Si tienes escritura, folio de matrícula o un plano anterior, mejor.</p>
+      </details>
+      <details>
+        <summary><h3>¿Los planos sirven para licencias o escrituras?</h3></summary>
+        <p>Sí. Cuéntanos el trámite y confirmamos qué debe llevar el plano antes de salir a campo.</p>
+      </details>
+      <details>
+        <summary><h3>¿En qué sistema de coordenadas entregan?</h3></summary>
+        <p>En <span translate="no">MAGNA-SIRGAS</span> (Origen Nacional, EPSG:9377) o en el sistema que pida tu proyecto o la entidad que lo revisa.</p>
+      </details>
+      <details>
+        <summary><h3>¿En qué zonas trabajan?</h3></summary>
+        <p>En Colombia, también en fincas y zonas rurales de difícil acceso. Escríbenos con la ubicación del predio y te confirmamos.</p>
+      </details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PANORAMA -->
-  <section class="pano" id="llano" aria-hidden="true">
-    <canvas id="panoCanvas" aria-hidden="true"></canvas>
-  </section>
-
-  <!-- COTIZACIÓN -->
-  <section id="cotizar" style="padding-top:20px">
-    <div class="wrap contact">
-      <div>
-        <h2>Cuéntanos qué vas a medir.</h2>
-        <p class="lead">Te respondemos por WhatsApp con la cotización.</p>
-      </div>
-      <form class="panel glass" id="quoteForm" novalidate>
-        <div class="two">
-          <label>Nombre<input name="nombre" id="fNombre" autocomplete="name" required><em class="err" id="eNombre"></em></label>
-          <label>Celular<input name="tel" id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" required><em class="err" id="eTel"></em></label>
-        </div>
-        <label>Ubicación del predio<input name="lugar" id="fLugar" placeholder="Municipio y vereda o barrio" autocomplete="off" required><em class="err" id="eLugar"></em></label>
-        <div class="two">
-          <label>Servicio<select name="servicio" id="fServicio"></select></label>
-          <label>Área aproximada
-            <span class="inline"><input name="area" id="fArea" inputmode="decimal" placeholder="2500"><select name="unidad" id="fUnidad" aria-label="Unidad del área"><option>m²</option><option>ha</option><option>fanegadas</option></select></span>
-          </label>
-        </div>
-        <fieldset>
-          <legend>Urgencia</legend>
-          <div class="seg">
-            <label><input type="radio" name="urg" value="Normal" checked><span>Normal</span></label>
-            <label><input type="radio" name="urg" value="Prioritaria"><span>Prioritaria</span></label>
-            <label><input type="radio" name="urg" value="Solo cotizar"><span>Solo estoy cotizando</span></label>
-          </div>
-        </fieldset>
-        <label>Detalles<textarea name="msg" id="fMsg" rows="3" placeholder="Para qué lo necesitas, plazo deseado…"></textarea></label>
-        <fieldset data-mailopt hidden>
-          <legend>¿Cómo prefieres que te respondamos?</legend>
-          <div class="seg">
-            <label><input type="radio" name="via" value="wa" checked><span>WhatsApp</span></label>
-            <label><input type="radio" name="via" value="mail"><span>Correo</span></label>
-          </div>
-        </fieldset>
-        <div class="btn-row" style="margin-top:4px">
-          <button class="btn primary" type="submit" id="sendBtn">Enviar solicitud</button>
-          <button class="lnk" type="button" id="fCopy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copiar mensaje</button>
-        </div>
-        <p class="priv">Tus datos solo se usan para responder esta solicitud. <a href="privacidad.html">Tratamiento de datos</a></p>
-      </form>
+<section class="contacto" id="cotizar" aria-labelledby="cotizar-titulo">
+  <div class="container contacto-grilla">
+    <div class="contacto-texto">
+      <h2 id="cotizar-titulo">Cuéntanos qué vas a medir</h2>
+      <p>Llena los datos y se abre WhatsApp con tu mensaje listo. Te respondemos con el valor y el tiempo de entrega.</p>
+      <dl class="contacto-datos">
+        <div><dt>WhatsApp y llamadas</dt><dd><a href="tel:+573204164329">+57 320 416 4329</a></dd></div>
+        <div><dt>Cobertura</dt><dd>Colombia</dd></div>
+      </dl>
     </div>
-  </section>
+    <form class="formulario" id="formulario" action="https://wa.me/573204164329" method="get" target="_blank">
+      <div class="campo campo-ancho">
+        <label for="f-servicio">Servicio</label>
+        <select id="f-servicio" name="servicio">
+          <option>Apoyo topográfico en obras civiles</option>
+          <option>Levantamiento topográfico</option>
+          <option>Loteo y linderos</option>
+          <option>Curvas de nivel y volúmenes</option>
+          <option>Fotogrametría</option>
+          <option>No sé cuál necesito</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-ubicacion">Ubicación del predio</label>
+        <input id="f-ubicacion" name="ubicacion" type="text" autocomplete="off" placeholder="Municipio y vereda o barrio…">
+      </div>
+      <div class="campo">
+        <label for="f-area">Área aproximada</label>
+        <input id="f-area" name="area" type="text" autocomplete="off" placeholder="Por ejemplo: 3 hectáreas…">
+      </div>
+      <div class="campo campo-ancho">
+        <label for="f-detalles">Para qué lo necesitas <span class="opcional">(opcional)</span></label>
+        <textarea id="f-detalles" name="text" rows="3"></textarea>
+      </div>
+      <div class="formulario-pie">
+        <button class="boton boton-oro" type="submit">Enviar por WhatsApp</button>
+        <p>No guardamos tus datos en esta página. <a href="privacidad.html">Tratamiento de datos</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
 </main>
 
-<!-- PIE DE PÁGINA -->
-<footer>
-  <canvas id="nightCanvas" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a class="f-logo" href="#inicio" aria-label="GF Topografías Colombia: ir al inicio"><img class="lg-oscuro" src="img/logo-blanco.svg" alt="" width="210" height="148" loading="lazy" decoding="async"><img class="lg-claro" src="img/logo.svg" alt="" width="210" height="148" loading="lazy" decoding="async"></a>
-      </div>
-      <div>
-        <h2>Secciones</h2>
-        <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#calculadora">Calcular área</a><a href="#proceso">Cómo trabajamos</a><a href="#faq">Preguntas</a>
-      </div>
-      <div>
-        <h2>Contacto</h2>
-        <a href="#" data-tel>+57 320 416 4329</a>
-        <a href="#" data-mail hidden>correo</a>
-        <a href="#" data-wa="Hola, quiero información sobre sus servicios de topografía.">Escríbenos por WhatsApp</a>
-        <p data-city>Colombia</p>
-      </div>
+<footer class="pie">
+  <div class="container pie-grilla">
+    <div class="pie-marca">
+      <img src="img/logo-horizontal-blanco.svg" alt="GF Topografías Colombia" width="188" height="34" loading="lazy">
+      <p>Topografía para obras civiles, fincas y lotes en Colombia.</p>
     </div>
-    <div class="f-bottom"><span>&copy; 2025-<span data-year>2026</span> <span data-brand>GF Topografías Colombia</span>. Todos los derechos reservados.</span><span><a href="privacidad.html">Tratamiento de datos</a></span></div>
+    <nav class="pie-nav" aria-label="Pie de página">
+      <a href="#servicios">Servicios</a>
+      <a href="#calcular">Calculadora</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="privacidad.html">Tratamiento de datos</a>
+    </nav>
+    <p class="pie-contacto"><a href="https://wa.me/573204164329" rel="noopener" target="_blank">WhatsApp +57 320 416 4329</a></p>
   </div>
+  <div class="container"><p class="pie-legal">© 2026 GF Topografías Colombia</p></div>
 </footer>
 
-<aside class="fab" aria-label="Accesos rápidos">
-  <button id="toTop" type="button" aria-label="Volver arriba"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  <a id="fabWa" href="#" data-wa="Hola, quiero información sobre sus servicios de topografía." aria-label="Escribir por WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
-</aside>
-<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/geometria.js?v=fb8433710a" defer></script>
+<script src="js/sitio.js?v=8a4ace7520" defer></script>
 </body>
 </html>

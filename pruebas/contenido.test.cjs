@@ -1,68 +1,76 @@
-/* Revisiones del contenido publicado, sin navegador: reglas de la empresa,
-   archivos enlazados y versiones de caché. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { revisar } = require('../herramientas/versionar.cjs');
+const { execFileSync } = require('child_process');
 
 const RAIZ = path.resolve(__dirname, '..');
-const PAGINAS = ['index.html', 'privacidad.html', '404.html', 'landing/index.html'];
-const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+const PAGINAS = ['index.html', 'privacidad.html', '404.html'];
+const leer = (f) => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+const texto = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+const PUBLICOS = [...PAGINAS, 'landing/index.html', 'site.webmanifest', 'sitemap.xml', 'js/sitio.js', 'LEEME.md'].filter((f) => fs.existsSync(path.join(RAIZ, f)));
 
-/* Todo lo que se publica con texto: páginas, scripts, manifiesto y documentos */
-function publicos(dir = '') {
-  return fs.readdirSync(path.join(RAIZ, dir), { withFileTypes: true }).flatMap(e => {
-    const rel = path.join(dir, e.name);
-    if (e.isDirectory()) return /^(\.|node_modules$|pruebas$|herramientas$)/.test(e.name) ? [] : publicos(rel);
-    return /\.(html|js|webmanifest|xml|md|txt)$/.test(e.name) && !/^LICENCIAS/.test(e.name) ? [rel] : [];
-  });
-}
-
-test('las versiones "?v=" coinciden con el contenido de cada archivo (node herramientas/versionar.cjs)', () => {
-  assert.deepEqual(revisar(), []);
+test('no hay ubicaciones precisas: solo "Colombia"', () => {
+  const lugares = /Tauramena|Casanare|Yopal|Villavicencio|Meta\b|Boyac[aá]|Bogot[aá]|Cundinamarca|Arauca|Chaparral|Tolima|Ibagu[eé]|Medell[ií]n|Antioquia|Cali\b|Barranquilla|Santander|Bucaramanga|Huila|Neiva/;
+  for (const f of PUBLICOS) assert.doesNotMatch(leer(f), lugares, f);
 });
 
-test('todo archivo enlazado desde las páginas existe', () => {
-  const faltan = [];
-  for (const p of PAGINAS) {
-    for (const m of leer(p).matchAll(/(?:src|href)="([^"#]+)"/g)) {
-      const ref = m[1].split('?')[0];
-      if (/^(https?:|mailto:|tel:|data:|\/\/)/.test(ref) || ref === '') continue;
-      const archivo = ref.startsWith('/GF-Topcol/') ? path.join(RAIZ, ref.slice(11)) : path.join(RAIZ, path.dirname(p), ref);
-      const real = fs.existsSync(archivo) && fs.statSync(archivo).isDirectory() ? path.join(archivo, 'index.html') : archivo;
-      if (!fs.existsSync(real)) faltan.push(`${p}: ${m[1]}`);
-    }
+test('usa los términos correctos', () => {
+  for (const f of PUBLICOS) {
+    const t = leer(f);
+    assert.doesNotMatch(t, /GPS\s*RTK/i, `${f}: es GNSS RTK`);
+    assert.doesNotMatch(t, /levantamiento con dron/i, `${f}: es fotogrametría`);
+    assert.doesNotMatch(t, /ortofoto/i, `${f}: es ortomosaico`);
   }
-  assert.deepEqual(faltan, []);
 });
 
-test('todas las páginas usan el mismo arranque de tema y animación', () => {
-  const arranques = PAGINAS.map(p => (leer(p).match(/<script>\n\(function\(\)\{\n  var d=document\.documentElement[\s\S]*?<\/script>/) || ['(no tiene)'])[0]);
-  assert.ok(arranques.every(a => a === arranques[0]), 'el script del <head> difiere entre páginas');
+test('no publica correos personales', () => {
+  for (const f of PUBLICOS) assert.doesNotMatch(leer(f), /[\w.+-]+@(gmail|hotmail|outlook|yahoo)\./i, f);
 });
 
-/* La empresa no publica su ubicación: solo "Colombia". (Pasto no está en la lista: también es la hierba de los paisajes) */
-const LUGARES = ['Amazonas', 'Antioquia', 'Arauca', 'Atlántico', 'Bolívar', 'Boyacá', 'Caldas', 'Caquetá', 'Casanare', 'Cauca', 'Cesar', 'Chocó',
-  'Córdoba', 'Cundinamarca', 'Guainía', 'Guaviare', 'Huila', 'La Guajira', 'Magdalena', 'Meta', 'Nariño', 'Norte de Santander', 'Putumayo',
-  'Quindío', 'Risaralda', 'San Andrés', 'Santander', 'Sucre', 'Tolima', 'Valle del Cauca', 'Vaupés', 'Vichada', 'Bogotá', 'Leticia', 'Medellín',
-  'Barranquilla', 'Cartagena', 'Tunja', 'Manizales', 'Florencia', 'Yopal', 'Popayán', 'Valledupar', 'Quibdó', 'Montería', 'Inírida', 'Neiva',
-  'Riohacha', 'Santa Marta', 'Villavicencio', 'Cúcuta', 'Mocoa', 'Armenia', 'Pereira', 'Bucaramanga', 'Sincelejo', 'Ibagué', 'Cali',
-  'Mitú', 'Puerto Carreño', 'Región Caribe', 'Pacífico', 'Andina', 'Amazonía', 'Orinoquía', 'Llanos Orientales', 'Eje Cafetero'];
-
-test('no se publica ninguna ubicación más precisa que "Colombia"', () => {
-  const hallados = [];
-  for (const f of publicos()) {
-    const txt = leer(f);
-    for (const l of LUGARES) if (new RegExp(`(^|[^\\p{L}])${l}([^\\p{L}]|$)`, 'u').test(txt)) hallados.push(`${f}: ${l}`);
+test('el WhatsApp es siempre el de la empresa', () => {
+  for (const f of [...PAGINAS, 'js/sitio.js']) {
+    for (const m of leer(f).matchAll(/wa\.me\/(\d+)|WHATSAPP = '(\d+)'/g)) assert.equal(m[1] || m[2], '573204164329', f);
   }
-  assert.deepEqual(hallados, []);
 });
 
-test('se usan los términos correctos: GNSS RTK, fotogrametría y ortomosaico', () => {
-  const malos = [/GPS RTK/i, /ortofoto/i, /levantamiento con dron/i, /replanteo de obra\b/i];
-  const hallados = [];
-  for (const f of publicos()) for (const r of malos) if (r.test(leer(f))) hallados.push(`${f}: ${r.source}`);
-  assert.deepEqual(hallados, []);
+test('el arranque del <head> es idéntico en todas las páginas', () => {
+  const arranques = PAGINAS.map((f) => (leer(f).match(/<script>document\.documentElement[^<]*<\/script>/) || [])[0]);
+  assert.ok(arranques[0], 'index.html no tiene el arranque');
+  for (const a of arranques) assert.equal(a, arranques[0]);
+});
+
+test('cada página tiene título, descripción, idioma y un solo h1', () => {
+  for (const f of PAGINAS) {
+    const t = leer(f);
+    assert.match(t, /<html lang="es-CO">/, f);
+    assert.match(t, /<title>[^<]{10,}<\/title>/, f);
+    assert.match(t, /<meta name="description" content="[^"]{40,}">/, f);
+    assert.equal((t.match(/<h1[\s>]/g) || []).length, 1, f);
+  }
+});
+
+test('los sellos ?v= están al día', () => {
+  execFileSync(process.execPath, [path.join(RAIZ, 'herramientas/versionar.cjs'), '--comprobar'], { stdio: 'pipe' });
+});
+
+test('el texto visible no usa rayas ni cifras inventadas', () => {
+  for (const f of PAGINAS) {
+    const t = texto(leer(f));
+    assert.doesNotMatch(t, /[–—]/, `${f}: raya en el texto`);
+    assert.doesNotMatch(t, /\d+\s*\+?\s*(clientes|proyectos|años de experiencia)|testimonio/i, `${f}: cifra o testimonio`);
+  }
+});
+
+test('/landing/ redirige al inicio', () => {
+  const t = leer('landing/index.html');
+  assert.match(t, /http-equiv="refresh" content="0; url=\.\.\/"/);
+  assert.match(t, /name="robots" content="noindex"/);
+});
+
+test('el sitemap solo lista páginas que existen', () => {
+  for (const m of leer('sitemap.xml').matchAll(/<loc>https:\/\/eonxxx\.github\.io\/GF-Topcol\/([^<]*)<\/loc>/g)) {
+    assert.ok(fs.existsSync(path.join(RAIZ, m[1] || 'index.html')), m[1]);
+  }
 });

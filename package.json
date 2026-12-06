@@ -1,14 +1,14 @@
 {
-  "name": "gf-topografias-sitio",
+  "name": "gf-topcol",
   "private": true,
-  "description": "Sitio web de GF Topografías Colombia, publicado con GitHub Pages desde la raíz de este repositorio.",
+  "description": "Sitio de GF Topografías Colombia",
   "scripts": {
     "test": "node --test --test-concurrency=1 \"pruebas/*.test.cjs\"",
-    "servidor": "node pruebas/servidor.cjs 8766",
-    "versionar": "node herramientas/versionar.cjs"
+    "versionar": "node herramientas/versionar.cjs",
+    "plano": "python3 -I herramientas/insertar-plano.py"
   },
   "devDependencies": {
-    "axe-core": "4.14.0",
+    "axe-core": "^4.11.0",
     "playwright": "1.63.0"
   }
 }

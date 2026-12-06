@@ -1,64 +1,48 @@
-/* Pone la huella del contenido en cada referencia "?v=" de las páginas.
-   Así el navegador descarga de nuevo solo los archivos que cambiaron.
-
-   node herramientas/versionar.cjs            actualiza las páginas
-   node herramientas/versionar.cjs --revisar  solo revisa (sale con error si alguna quedó vieja) */
+#!/usr/bin/env node
+/* Sella ?v=<hash> en los enlaces a CSS y JS para que el navegador no use copias viejas.
+   Uso: node herramientas/versionar.cjs            → escribe los sellos
+        node herramientas/versionar.cjs --comprobar → falla si algún sello está desactualizado */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const RAIZ = path.resolve(__dirname, '..');
-const BASE = '/GF-Topcol/';
-const PAGINAS = ['index.html', 'privacidad.html', '404.html', 'landing/index.html'];
-const REF = /((?:src|href)=")([^"?#]+)\?v=([^"]*)"/g;
+const PAGINAS = ['index.html', 'privacidad.html', '404.html'];
+const comprobar = process.argv.includes('--comprobar');
 
-const huella = archivo => crypto.createHash('sha256').update(fs.readFileSync(archivo)).digest('hex').slice(0, 10);
+const huella = (...archivos) => {
+  const h = crypto.createHash('sha256');
+  for (const a of archivos) h.update(fs.readFileSync(path.join(RAIZ, a)));
+  return h.digest('hex').slice(0, 10);
+};
 
-/* Ruta del archivo en el repositorio para una referencia hecha desde una página */
-function resolver(pagina, ref) {
-  if (ref.startsWith(BASE)) return path.join(RAIZ, ref.slice(BASE.length));
-  return path.join(RAIZ, path.dirname(pagina), ref);
-}
+// 1. Los @import de la hoja principal
+const imports = { 'css/tokens.css': huella('css/tokens.css'), 'css/base.css': huella('css/base.css') };
+const hojaRuta = path.join(RAIZ, 'css/sitio.css');
+const hojaVieja = fs.readFileSync(hojaRuta, 'utf8');
+const hojaNueva = hojaVieja.replace(/@import url\("\.\/(tokens|base)\.css(?:\?v=[0-9a-f]+)?"\);/g,
+  (_, n) => `@import url("./${n}.css?v=${imports['css/' + n + '.css']}");`);
 
-/* Lista de referencias cuya huella no coincide con el archivo: [{pagina, ref, actual, esperada}] */
-function revisar() {
-  const viejas = [];
-  for (const pagina of PAGINAS) {
-    const html = fs.readFileSync(path.join(RAIZ, pagina), 'utf8');
-    for (const m of html.matchAll(REF)) {
-      const archivo = resolver(pagina, m[2]);
-      const esperada = fs.existsSync(archivo) ? huella(archivo) : '(no existe)';
-      if (m[3] !== esperada) viejas.push({ pagina, ref: m[2], actual: m[3], esperada });
-    }
+// 2. Los enlaces de cada página (la hoja principal se sella después de sellar sus @import)
+const sellos = {
+  'css/tokens.css': () => imports['css/tokens.css'],
+  'css/base.css': () => imports['css/base.css'],
+  'css/sitio.css': () => crypto.createHash('sha256').update(hojaNueva).digest('hex').slice(0, 10),
+  'js/geometria.js': () => huella('js/geometria.js'),
+  'js/sitio.js': () => huella('js/sitio.js'),
+};
+const malos = [];
+if (hojaNueva !== hojaVieja) { malos.push('css/sitio.css (@import)'); if (!comprobar) fs.writeFileSync(hojaRuta, hojaNueva); }
+for (const pagina of PAGINAS) {
+  const ruta = path.join(RAIZ, pagina);
+  const vieja = fs.readFileSync(ruta, 'utf8');
+  let nueva = vieja;
+  for (const [archivo, calc] of Object.entries(sellos)) {
+    const re = new RegExp('((?:href|src)="(?:/GF-Topcol/)?' + archivo.replace(/[.]/g, '\\.') + ')(?:\\?v=[0-9a-f]+)?"', 'g');
+    nueva = nueva.replace(re, `$1?v=${calc()}"`);
   }
-  return viejas;
+  if (nueva !== vieja) { malos.push(pagina); if (!comprobar) fs.writeFileSync(ruta, nueva); }
 }
-
-function actualizar() {
-  let cambios = 0;
-  for (const pagina of PAGINAS) {
-    const ruta = path.join(RAIZ, pagina);
-    const html = fs.readFileSync(ruta, 'utf8');
-    const nuevo = html.replace(REF, (todo, pre, ref, v) => {
-      const archivo = resolver(pagina, ref);
-      if (!fs.existsSync(archivo)) throw new Error(`${pagina}: ${ref} no existe`);
-      const h = huella(archivo);
-      if (h !== v) cambios++;
-      return `${pre}${ref}?v=${h}"`;
-    });
-    if (nuevo !== html) fs.writeFileSync(ruta, nuevo);
-  }
-  return cambios;
-}
-
-module.exports = { revisar, actualizar };
-
-if (require.main === module) {
-  if (process.argv.includes('--revisar')) {
-    const viejas = revisar();
-    viejas.forEach(v => console.log(`${v.pagina}: ${v.ref}?v=${v.actual} debería ser ?v=${v.esperada}`));
-    process.exit(viejas.length ? 1 : 0);
-  }
-  console.log(`${actualizar()} referencias actualizadas`);
-}
+if (comprobar && malos.length) { console.error('Sellos desactualizados en: ' + malos.join(', ') + '. Corre: node herramientas/versionar.cjs'); process.exit(1); }
+console.log(comprobar ? 'Sellos al día.' : (malos.length ? 'Sellado: ' + malos.join(', ') : 'Nada que sellar.'));

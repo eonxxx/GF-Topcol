@@ -1,88 +1,101 @@
-/* =========================================================
-   GF Topografías · Geometría de la calculadora de área
-   Lee coordenadas pegadas (Excel en español, CSV, listas de
-   puntos) y mide el polígono: área, perímetro, distancia y
-   azimut de cada lado. No toca la página: la usan main.js y
-   las pruebas (pruebas/geometria.test.cjs).
-   ========================================================= */
-const Geometria=(()=>{
+/* Geometría del lote: leer coordenadas, área, perímetro, lados y azimuts.
+   Sirve en el navegador (window.Geometria) y en Node (require) para las pruebas. */
+(function (raiz, fabrica) {
+  const api = fabrica();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else raiz.Geometria = api;
+})(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const NUM=/^[+-]?\d+(\.\d+)?$/;
 
-  /* "1048,40", "1.048,40", "1,048.40", "4.912.345" o "1048.4" → número (NaN si no es un número) */
-  function aNumero(tok){
-    let t=String(tok).trim().replace(/^[,;]+|[,;]+$/g,'');
-    const c=t.lastIndexOf(','),p=t.lastIndexOf('.');
-    if(c>=0&&p>=0)t=c>p?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');
-    else if(c>=0)t=t.indexOf(',')<c?t.replace(/,/g,''):t.replace(',','.');
-    else if(p>=0&&t.indexOf('.')<p)t=t.replace(/\./g,'');
-    return NUM.test(t)?parseFloat(t):NaN;
+  // "1.048,4" → 1048.4 · "1048,4" → 1048.4 · "1,048.4" → 1048.4 · "4.900.000" → 4900000
+  function aNumero(texto) {
+    let t = String(texto).trim().replace(/\s/g, '');
+    if (!/^[-+]?[\d.,]+$/.test(t) || !/\d/.test(t)) return NaN;
+    const puntos = (t.match(/\./g) || []).length;
+    const comas = (t.match(/,/g) || []).length;
+    if (puntos && comas) {
+      const decimal = t.lastIndexOf(',') > t.lastIndexOf('.') ? ',' : '.';
+      const miles = decimal === ',' ? '.' : ',';
+      t = t.split(miles).join('').replace(decimal, '.');
+    } else if (comas) {
+      t = comas === 1 ? t.replace(',', '.') : t.split(',').join('');
+    } else if (puntos > 1) {
+      t = t.split('.').join('');
+    }
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
   }
 
-  /* Separa una línea en columnas: tabulador o punto y coma; si no hay, espacios; si tampoco, comas */
-  function partir(linea){
-    if(/[\t;]/.test(linea))return linea.split(/[\t;]+/);
-    if(/\s/.test(linea.trim()))return linea.trim().split(/\s+/);
+  function partir(linea) {
+    if (/[\t;]/.test(linea)) return linea.split(/[\t;]+/);
+    const porEspacio = linea.trim().split(/\s+/);
+    if (porEspacio.length > 1) return porEspacio;
     return linea.split(',');
   }
 
-  /* Texto pegado → [{e,n}] en orden Este, Norte. Ignora encabezados y etiquetas, la cota
-     y la columna del número de punto (enteros pequeños y distintos antes de las coordenadas). */
-  function leerCoordenadas(texto){
-    const filas=[];
-    String(texto||'').split(/\r?\n/).forEach(l=>{
-      if(!l.trim())return;
-      const nums=partir(l).map(t=>({t:t.trim(),v:aNumero(t)})).filter(x=>isFinite(x.v));
-      if(nums.length>=2)filas.push(nums);
+  // Devuelve { puntos: [[este, norte], ...], malas: [números de línea que no se pudieron leer] }
+  function leerCoordenadas(texto) {
+    const puntos = [];
+    const malas = [];
+    String(texto || '').split(/\r?\n/).forEach(function (linea, i) {
+      if (!linea.trim() || !/\d/.test(linea)) return;
+      const piezas = partir(linea).map(function (p) { return p.trim(); }).filter(Boolean);
+      let valores = piezas.map(aNumero);
+      if (valores.length && Number.isNaN(valores[0])) { valores = valores.slice(1); }
+      else if (valores.length >= 3) { valores = valores.slice(1); }
+      if (valores.length < 2 || Number.isNaN(valores[0]) || Number.isNaN(valores[1])) { malas.push(i + 1); return; }
+      puntos.push([valores[0], valores[1]]);
     });
-    const conNumeroDePunto=filas.length>0&&filas.every(f=>f.length>=3)&&(()=>{
-      const ids=filas.map(f=>f[0]);
-      if(!ids.every(x=>/^\d+$/.test(x.t)))return false;
-      const v=ids.map(x=>x.v);
-      if(new Set(v).size!==v.length)return false;
-      return Math.max(...v)<Math.min(...filas.map(f=>Math.min(Math.abs(f[1].v),Math.abs(f[2].v))));
-    })();
-    const k=conNumeroDePunto?1:0;
-    const out=filas.map(f=>({e:f[k].v,n:f[k+1].v}));
-    if(out.length>2){const a=out[0],b=out[out.length-1];if(a.e===b.e&&a.n===b.n)out.pop()}
-    return out;
-  }
-
-  function seCruzan(a,b,c,d){
-    const o=(p,q,r)=>(q.e-p.e)*(r.n-p.n)-(q.n-p.n)*(r.e-p.e);
-    const d1=o(a,b,c),d2=o(a,b,d),d3=o(c,d,a),d4=o(c,d,b);
-    return((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0));
-  }
-
-  /* [{e,n}] → {area (m²), perimetro (m), lados:[{i,j,distancia,azimut}], cruza}; null si faltan datos */
-  function medir(p){
-    if(!p||p.length<3||!p.every(v=>isFinite(v.e)&&isFinite(v.n)))return null;
-    const n=p.length,e0=p[0].e,n0=p[0].n,lados=[];let a2=0,perimetro=0;
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n,x1=p[i].e-e0,y1=p[i].n-n0,x2=p[j].e-e0,y2=p[j].n-n0;
-      a2+=x1*y2-x2*y1;
-      const dE=p[j].e-p[i].e,dN=p[j].n-p[i].n,distancia=Math.hypot(dE,dN);
-      perimetro+=distancia;lados.push({i,j,distancia,azimut:(Math.atan2(dE,dN)*180/Math.PI+360)%360});
+    if (puntos.length > 3) {
+      const a = puntos[0], b = puntos[puntos.length - 1];
+      if (a[0] === b[0] && a[1] === b[1]) puntos.pop();
     }
-    let cruza=false;
-    for(let i=0;i<n&&!cruza;i++)for(let j=i+2;j<n;j++){
-      if(i===0&&j===n-1)continue;
-      if(seCruzan(p[i],p[i+1],p[j],p[(j+1)%n])){cruza=true;break}
+    return { puntos: puntos, malas: malas };
+  }
+
+  function seCruzan(p1, p2, p3, p4) {
+    function lado(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+    const d1 = lado(p3, p4, p1), d2 = lado(p3, p4, p2), d3 = lado(p1, p2, p3), d4 = lado(p1, p2, p4);
+    return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+  }
+
+  function azimut(a, b) {
+    return (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI + 360) % 360;
+  }
+
+  // { area, perimetro, lados: [{ i, j, distancia, azimut }], cruza } o null con menos de 3 vértices
+  function medir(pts) {
+    const p = (pts || []).filter(function (q) { return q && Number.isFinite(q[0]) && Number.isFinite(q[1]); });
+    const n = p.length;
+    if (n < 3) return null;
+    let doble = 0, perimetro = 0;
+    const lados = [];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      doble += p[i][0] * p[j][1] - p[j][0] * p[i][1];
+      const d = Math.hypot(p[j][0] - p[i][0], p[j][1] - p[i][1]);
+      perimetro += d;
+      lados.push({ i: i, j: j, distancia: d, azimut: azimut(p[i], p[j]) });
     }
-    return{area:Math.abs(a2)/2,perimetro,lados,cruza};
+    let cruza = false;
+    for (let a = 0; a < n && !cruza; a++) {
+      for (let b = a + 1; b < n; b++) {
+        if (b === a + 1 || (a === 0 && b === n - 1)) continue;
+        if (seCruzan(p[a], p[(a + 1) % n], p[b], p[(b + 1) % n])) { cruza = true; break; }
+      }
+    }
+    return { area: Math.abs(doble) / 2, perimetro: perimetro, lados: lados, cruza: cruza };
   }
 
-  /* Grados decimales → 80°23'03,0" (segundos con una cifra y coma decimal) */
-  const SEG=new Intl.NumberFormat('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1});
-  function aDMS(g){
-    g=((g%360)+360)%360;
-    let d=Math.floor(g),m=Math.floor((g-d)*60),s=Math.round(((g-d)*60-m)*600)/10;
-    if(s>=60){s=0;m++}
-    if(m>=60){m=0;d++}
-    if(d>=360)d-=360;
-    return d+'°'+String(m).padStart(2,'0')+"'"+SEG.format(s).padStart(4,'0')+'"';
+  // 45.2084722 → "45° 12′ 30,5″"
+  function aDMS(grados) {
+    let total = Math.round((((grados % 360) + 360) % 360) * 36000);
+    if (total >= 360 * 36000) total = 0;
+    const g = Math.floor(total / 36000);
+    const m = Math.floor((total % 36000) / 600);
+    const s = (total % 600) / 10;
+    return g + '° ' + String(m).padStart(2, '0') + '′ ' + s.toFixed(1).replace('.', ',').padStart(4, '0') + '″';
   }
 
-  return{leerCoordenadas,medir,aDMS};
-})();
-if(typeof module!=='undefined'&&module.exports)module.exports=Geometria;
+  return { aNumero: aNumero, leerCoordenadas: leerCoordenadas, medir: medir, aDMS: aDMS };
+});
