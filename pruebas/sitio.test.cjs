@@ -29,35 +29,6 @@ test('el inicio carga sin errores, con la letra y el plano', async () => {
   await p.close();
 });
 
-test('la calculadora muestra el lote de ejemplo', async () => {
-  const { p } = await pagina();
-  assert.equal(await leer(p, '#r-area'), '2.655,41');
-  assert.equal(await leer(p, '#r-per'), '201,31');
-  assert.equal(await leer(p, '#r-ha'), '0,2655');
-  assert.equal(await p.locator('#r-lados tr').count(), 5);
-  await p.close();
-});
-
-test('la calculadora recalcula al escribir y avisa los problemas', async () => {
-  const { p } = await pagina();
-  const caja = p.locator('#coordenadas');
-  await caja.fill('0 0\n100 0\n100 100\n0 100');
-  assert.equal(await leer(p, '#r-area'), '10.000,00');
-  assert.equal(await leer(p, '#r-ha'), '1,0000');
-  assert.equal(await p.locator('#calc-svg .c-lote').count(), 1);
-  await caja.fill('0 0\n100 100\n100 0\n0 100');
-  assert.match(await leer(p, '#calc-aviso'), /se cruzan/);
-  assert.equal(await p.locator('#calc-svg .c-lote.cruza').count(), 1);
-  await caja.fill('0 0\nhola 5\n100 0');
-  assert.match(await leer(p, '#calc-aviso'), /línea 2/);
-  assert.match(await leer(p, '#calc-aviso'), /al menos 3/);
-  await p.getByRole('button', { name: 'Borrar' }).click();
-  assert.equal(await leer(p, '#r-area'), '0,00');
-  await p.getByRole('button', { name: 'Cargar ejemplo' }).click();
-  assert.equal(await leer(p, '#r-area'), '2.655,41');
-  await p.close();
-});
-
 test('"Cotizar" en un servicio lo deja elegido en el formulario', async () => {
   const { p } = await pagina();
   await p.locator('[data-servicio="Fotogrametría"]').click();
@@ -117,10 +88,3 @@ test('/landing/ lleva al inicio', async () => {
   await p.close();
 });
 
-test('sin JavaScript se ve el aviso de la calculadora', async () => {
-  const ctx = await nav.newContext({ javaScriptEnabled: false });
-  const p = await ctx.newPage();
-  await p.goto(srv.url);
-  assert.equal(await p.locator('.sin-js').isVisible(), true);
-  await ctx.close();
-});

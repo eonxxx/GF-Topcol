@@ -27,7 +27,7 @@
 <link rel="preload" href="css/tokens.css?v=1d9f2ab457" as="style">
 <link rel="preload" href="css/base.css?v=604395dec0" as="style">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="css/sitio.css?v=584767deac">
+<link rel="stylesheet" href="css/sitio.css?v=6e2f13374d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"GF Topografías Colombia","url":"https://eonxxx.github.io/GF-Topcol/","logo":"https://eonxxx.github.io/GF-Topcol/img/icon-512.png","image":"https://eonxxx.github.io/GF-Topcol/img/og-image.jpg","telephone":"+57 320 416 4329","areaServed":{"@type":"Country","name":"Colombia"},"address":{"@type":"PostalAddress","addressCountry":"CO"},"description":"Topografía para obras civiles, fincas y lotes: levantamientos, replanteo y control de obra, loteo y linderos, curvas de nivel, volúmenes y fotogrametría.","knowsAbout":["Topografía","GNSS RTK","Estación total","Fotogrametría","MAGNA-SIRGAS"]}
 </script>
@@ -42,9 +42,7 @@
     </a>
     <nav class="barra-nav" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
-      <a href="#equipos">Equipos</a>
-      <a href="#calcular">Calculadora</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#cotizar">Contacto</a>
     </nav>
     <a class="boton boton-oro boton-chico" href="#cotizar">Cotizar</a>
   </div>
@@ -289,127 +287,15 @@
   </div>
 </section>
 
-<section class="seccion" id="equipos" aria-labelledby="equipos-titulo">
-  <div class="container">
-    <div class="seccion-cabeza">
-      <h2 id="equipos-titulo">Equipos</h2>
-      <p>Elegimos el equipo según el terreno y lo que necesitas recibir.</p>
-    </div>
-    <div class="equipos">
-      <article class="equipo">
-        <h3 class="equipo-nombre" translate="no">GNSS RTK</h3>
-        <p class="equipo-uso">Control y levantamientos</p>
-        <p>Ubica cada punto en tiempo real y amarra el proyecto al sistema oficial del país. Rinde en predios grandes.</p>
-      </article>
-      <article class="equipo">
-        <h3 class="equipo-nombre">Estación total</h3>
-        <p class="equipo-uso">Detalle y replanteo</p>
-        <p>Mide ángulos y distancias para levantamientos de detalle, poligonales, loteos y replanteo en obra.</p>
-      </article>
-      <article class="equipo">
-        <h3 class="equipo-nombre">Dron</h3>
-        <p class="equipo-uso">Fotogrametría</p>
-        <p>Fotos aéreas para generar ortomosaico, modelo 3D y curvas de nivel en áreas grandes o de difícil acceso.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="banda" id="calcular" aria-labelledby="calcular-titulo">
-  <div class="container">
-    <div class="seccion-cabeza">
-      <h2 id="calcular-titulo">Calcula el área de tu lote</h2>
-      <p>Pega las coordenadas de los vértices en metros: Este y Norte, uno por línea.</p>
-    </div>
-    <div class="calc">
-      <div class="calc-entrada">
-        <label for="coordenadas">Coordenadas (Este, Norte)</label>
-        <textarea id="coordenadas" rows="8" spellcheck="false" autocomplete="off" aria-describedby="calc-ayuda calc-aviso">1000	1000
-1048,4	1008,2
-1052,9	1052,75
-1011,1	1061,3
-998,6	1040,4</textarea>
-        <p class="calc-ayuda" id="calc-ayuda">Sirve copiar de Excel o Civil 3D. Si la línea trae número de punto, lo saltamos.</p>
-        <div class="calc-botones">
-          <button class="boton boton-chico" type="button" data-calc="ejemplo">Cargar ejemplo</button>
-          <button class="boton boton-chico" type="button" data-calc="borrar">Borrar</button>
-        </div>
-      </div>
-      <div class="calc-salida">
-        <div class="calc-dibujo" aria-hidden="true"><svg id="calc-svg" viewBox="0 0 600 420"></svg></div>
-        <dl class="calc-cifras">
-          <div class="cifra cifra-area"><dt>Área</dt><dd><span class="num" id="r-area">2.655,41</span>&nbsp;m²</dd></div>
-          <div class="cifra"><dt>Hectáreas</dt><dd class="num" id="r-ha">0,2655</dd></div>
-          <div class="cifra"><dt>Perímetro</dt><dd><span class="num" id="r-per">201,31</span>&nbsp;m</dd></div>
-          <div class="cifra"><dt>Vértices</dt><dd class="num" id="r-n">5</dd></div>
-        </dl>
-        <p class="calc-aviso" id="calc-aviso" role="status" aria-live="polite"></p>
-        <details class="calc-lados">
-          <summary>Ver lados y azimuts</summary>
-          <div class="tabla-caja">
-            <table>
-              <thead><tr><th scope="col">Lado</th><th scope="col" class="num">Distancia (m)</th><th scope="col" class="num">Azimut</th></tr></thead>
-              <tbody id="r-lados"></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-    </div>
-    <p class="calc-nota">Cálculo de referencia. El área para escrituras o licencias sale del levantamiento en campo.</p>
-    <p class="sin-js">La calculadora necesita JavaScript. Si lo tienes apagado, mándanos las coordenadas por WhatsApp y te decimos el área.</p>
-  </div>
-</section>
-
-<section class="seccion" id="proceso" aria-labelledby="proceso-titulo">
-  <div class="container">
-    <div class="seccion-cabeza">
-      <h2 id="proceso-titulo">Cómo trabajamos</h2>
-      <p>Del primer mensaje al plano entregado.</p>
-    </div>
-    <ol class="recorrido" role="list">
-      <li><span class="recorrido-n">1</span><h3>Alcance</h3><p>Nos cuentas dónde está el predio, el área y el trámite. Te enviamos valor y plazo.</p></li>
-      <li><span class="recorrido-n">2</span><h3>Campo</h3><p>Medimos con GNSS RTK, estación total o dron, según el terreno.</p></li>
-      <li><span class="recorrido-n">3</span><h3>Oficina</h3><p>Procesamos los datos, calculamos y dibujamos el plano.</p></li>
-      <li><span class="recorrido-n">4</span><h3>Entrega</h3><p>Plano en DWG y PDF, georreferenciado en <span translate="no">MAGNA-SIRGAS</span>.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
-  <div class="container preguntas-grilla">
-    <div class="seccion-cabeza seccion-cabeza-sola">
-      <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-    </div>
-    <div class="preguntas">
-      <details>
-        <summary><h3>¿Cuánto cuesta y cuánto se demora?</h3></summary>
-        <p>Depende del área, del acceso y de lo que necesites recibir. Por eso cotizamos cada trabajo: escríbenos y te mandamos el valor y el tiempo de entrega.</p>
-      </details>
-      <details>
-        <summary><h3>¿Qué necesito para pedir una cotización?</h3></summary>
-        <p>La ubicación del predio (municipio y vereda o barrio), el área aproximada y para qué es el trabajo. Si tienes escritura, folio de matrícula o un plano anterior, mejor.</p>
-      </details>
-      <details>
-        <summary><h3>¿Los planos sirven para licencias o escrituras?</h3></summary>
-        <p>Sí. Cuéntanos el trámite y confirmamos qué debe llevar el plano antes de salir a campo.</p>
-      </details>
-      <details>
-        <summary><h3>¿En qué sistema de coordenadas entregan?</h3></summary>
-        <p>En <span translate="no">MAGNA-SIRGAS</span> (Origen Nacional, EPSG:9377) o en el sistema que pida tu proyecto o la entidad que lo revisa.</p>
-      </details>
-      <details>
-        <summary><h3>¿En qué zonas trabajan?</h3></summary>
-        <p>En Colombia, también en fincas y zonas rurales de difícil acceso. Escríbenos con la ubicación del predio y te confirmamos.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
 <section class="contacto" id="cotizar" aria-labelledby="cotizar-titulo">
   <div class="container contacto-grilla">
     <div class="contacto-texto">
       <h2 id="cotizar-titulo">Cuéntanos qué vas a medir</h2>
-      <p>Llena los datos y se abre WhatsApp con tu mensaje listo. Te respondemos con el valor y el tiempo de entrega.</p>
+      <p>Escríbenos o llámanos. Si prefieres, llena el formulario y se abre WhatsApp con tu mensaje listo.</p>
+      <div class="acciones">
+        <a class="boton boton-oro" href="https://wa.me/573204164329?text=Hola%2C%20GF%20Topograf%C3%ADas.%20Quiero%20cotizar%20un%20trabajo%20de%20topograf%C3%ADa." rel="noopener" target="_blank">Escribir por WhatsApp</a>
+        <a class="boton" href="tel:+573204164329">Llamar</a>
+      </div>
       <dl class="contacto-datos">
         <div><dt>WhatsApp y llamadas</dt><dd><a href="tel:+573204164329">+57 320 416 4329</a></dd></div>
         <div><dt>Cobertura</dt><dd>Colombia</dd></div>
@@ -457,8 +343,7 @@
     </div>
     <nav class="pie-nav" aria-label="Pie de página">
       <a href="#servicios">Servicios</a>
-      <a href="#calcular">Calculadora</a>
-      <a href="#cotizar">Cotizar</a>
+      <a href="#cotizar">Contacto</a>
       <a href="privacidad.html">Tratamiento de datos</a>
     </nav>
     <p class="pie-contacto"><a href="https://wa.me/573204164329" rel="noopener" target="_blank">WhatsApp +57 320 416 4329</a></p>
@@ -466,7 +351,6 @@
   <div class="container"><p class="pie-legal">© 2026 GF Topografías Colombia</p></div>
 </footer>
 
-<script src="js/geometria.js?v=fb8433710a" defer></script>
-<script src="js/sitio.js?v=8a4ace7520" defer></script>
+<script src="js/sitio.js?v=beee732122" defer></script>
 </body>
 </html>

@@ -29,7 +29,6 @@ const sellos = {
   'css/tokens.css': () => imports['css/tokens.css'],
   'css/base.css': () => imports['css/base.css'],
   'css/sitio.css': () => crypto.createHash('sha256').update(hojaNueva).digest('hex').slice(0, 10),
-  'js/geometria.js': () => huella('js/geometria.js'),
   'js/sitio.js': () => huella('js/sitio.js'),
 };
 const malos = [];
