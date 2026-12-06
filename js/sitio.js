@@ -2,14 +2,7 @@
 (function () {
   'use strict';
   const WHATSAPP = '573204164329';
-  const servicio = document.querySelector('#f-servicio');
   const form = document.querySelector('#formulario');
-
-  // "Cotizar" en un servicio lo deja elegido en el formulario
-  document.addEventListener('click', function (ev) {
-    const a = ev.target.closest('[data-servicio]');
-    if (a && servicio) servicio.value = a.dataset.servicio;
-  });
 
   if (form) {
     form.addEventListener('submit', function (ev) {

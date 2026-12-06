@@ -29,13 +29,6 @@ test('el inicio carga sin errores, con la letra y el plano', async () => {
   await p.close();
 });
 
-test('"Cotizar" en un servicio lo deja elegido en el formulario', async () => {
-  const { p } = await pagina();
-  await p.locator('[data-servicio="Fotogrametría"]').click();
-  assert.equal(await p.locator('#f-servicio').inputValue(), 'Fotogrametría');
-  await p.close();
-});
-
 test('el formulario arma el mensaje de WhatsApp', async () => {
   const { p } = await pagina();
   await p.evaluate(() => { window.__abiertas = []; window.open = (u) => { window.__abiertas.push(u); return {}; }; });
@@ -48,6 +41,14 @@ test('el formulario arma el mensaje de WhatsApp', async () => {
   const u = new URL(url);
   assert.equal(u.origin + u.pathname, 'https://wa.me/573204164329');
   assert.equal(u.searchParams.get('text'), 'Hola, GF Topografías. Quiero cotizar: Loteo y linderos.\nPredio: Vereda El Alto.\nÁrea aproximada: 2 hectáreas.\nPara la escritura.');
+  await p.close();
+});
+
+test('en celular todo va en una sola columna', async () => {
+  const { p } = await pagina('', { viewport: { width: 375, height: 800 } });
+  const columnas = await p.evaluate(() => ['.inicio-grilla', '.seccion-cabeza', '.servicios', '.contacto-grilla', '.formulario', '.pie-grilla']
+    .map((s) => [s, getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length]));
+  for (const [s, n] of columnas) assert.equal(n, 1, s);
   await p.close();
 });
 
