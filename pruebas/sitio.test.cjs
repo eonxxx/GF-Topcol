@@ -29,27 +29,29 @@ test('el inicio carga sin errores, con la letra y el plano', async () => {
   await p.close();
 });
 
-test('el formulario arma el mensaje de WhatsApp', async () => {
-  const { p } = await pagina();
-  await p.evaluate(() => { window.__abiertas = []; window.open = (u) => { window.__abiertas.push(u); return {}; }; });
-  await p.selectOption('#f-servicio', 'Loteo y linderos');
-  await p.fill('#f-ubicacion', 'Vereda El Alto');
-  await p.fill('#f-area', '2 hectáreas');
-  await p.fill('#f-detalles', 'Para la escritura.');
-  await p.getByRole('button', { name: 'Enviar por WhatsApp' }).click();
-  const [url] = await p.evaluate(() => window.__abiertas);
-  const u = new URL(url);
-  assert.equal(u.origin + u.pathname, 'https://wa.me/573204164329');
-  assert.equal(u.searchParams.get('text'), 'Hola, GF Topografías. Quiero cotizar: Loteo y linderos.\nPredio: Vereda El Alto.\nÁrea aproximada: 2 hectáreas.\nPara la escritura.');
-  await p.close();
-});
-
 test('en celular todo va en una sola columna', async () => {
   const { p } = await pagina('', { viewport: { width: 375, height: 800 } });
-  const columnas = await p.evaluate(() => ['.inicio-grilla', '.seccion-cabeza', '.servicios', '.contacto-grilla', '.formulario', '.pie-grilla']
+  const columnas = await p.evaluate(() => ['.inicio-grilla', '.seccion-cabeza', '.servicios', '.contacto-grilla', '.pie-grilla']
     .map((s) => [s, getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length]));
   for (const [s, n] of columnas) assert.equal(n, 1, s);
   await p.close();
+});
+
+test('en computador no se ve "Llamar" ni la barra fija; en celular sí', async () => {
+  const { p } = await pagina();
+  assert.equal(await p.locator('a[href^="tel:"].boton:visible').count(), 0);
+  assert.equal(await p.locator('.barra-movil').isVisible(), false);
+  assert.equal(await p.locator('.canal a[href^="mailto:gftopcol@gmail.com"]').isVisible(), true);
+  await p.close();
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const m = await ctx.newPage();
+  await m.goto(srv.url, { waitUntil: 'networkidle' });
+  assert.equal(await m.locator('.barra-movil').isVisible(), true);
+  assert.equal(await m.locator('.barra-movil a[href^="tel:"]').isVisible(), true);
+  assert.equal(await m.locator('.canal a[href^="tel:"]').isVisible(), true);
+  const ancho = await m.evaluate(() => document.documentElement.scrollWidth);
+  assert.ok(ancho <= 390, `mide ${ancho}px`);
+  await ctx.close();
 });
 
 test('no hay desbordes horizontales en celular, tableta y escritorio', async () => {

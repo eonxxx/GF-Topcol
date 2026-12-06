@@ -25,13 +25,18 @@ test('usa los términos correctos', () => {
   }
 });
 
-test('no publica correos personales', () => {
-  for (const f of PUBLICOS) assert.doesNotMatch(leer(f), /[\w.+-]+@(gmail|hotmail|outlook|yahoo)\./i, f);
+test('el único correo público es el de la empresa', () => {
+  for (const f of PUBLICOS) {
+    const correos = [...leer(f).matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0].toLowerCase());
+    for (const c of correos) assert.equal(c, 'gftopcol@gmail.com', f);
+  }
+  assert.match(leer('index.html'), /href="mailto:gftopcol@gmail\.com/);
+  assert.match(leer('privacidad.html'), /gftopcol@gmail\.com/);
 });
 
 test('el WhatsApp es siempre el de la empresa', () => {
-  for (const f of [...PAGINAS, 'js/sitio.js']) {
-    for (const m of leer(f).matchAll(/wa\.me\/(\d+)|WHATSAPP = '(\d+)'/g)) assert.equal(m[1] || m[2], '573204164329', f);
+  for (const f of PAGINAS) {
+    for (const m of leer(f).matchAll(/wa\.me\/(\d+)/g)) assert.equal(m[1], '573204164329', f);
   }
 });
 
