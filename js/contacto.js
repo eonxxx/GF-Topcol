@@ -11,7 +11,7 @@
   const VERSION_TERMINOS = '1.0 del 11-12-2026';
   const VERSION_PRIVACIDAD = '1.0 del 11-12-2026';
   // Dirección de la aplicación web de Google Apps Script que guarda el registro (ver LEEME.md).
-  const REGISTRO_URL = window.GF_REGISTRO_URL || '';
+  const REGISTRO_URL = window.GF_REGISTRO_URL || 'https://script.google.com/macros/s/AKfycbwrRtEKZkcXfTKNBAo1vURk_uwYY1VmTXqZjxYXsEs1k3XuisII0SniyvKEv4fSDbsZww/exec';
 
   const dialogo = document.getElementById('dialogo-contacto');
   const form = document.getElementById('form-contacto');
