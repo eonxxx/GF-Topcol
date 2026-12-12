@@ -113,6 +113,9 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .canal { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; padding-block: var(--space-lg); border-bottom: var(--linea); }
 .canal-icono { display: grid; place-items: center; width: 48px; height: 48px; border: var(--linea-fuerte); border-radius: 50%; color: var(--color-accent); }
 .canal-icono .icono { width: 22px; height: 22px; }
+/* El logo de WhatsApp solo en blanco o negro (normas de marca de Meta), nunca en dorado */
+.canal-icono:has(use[href="#i-wa"]) { color: var(--color-ink); }
+.boton:not(.boton-oro) use[href="#i-wa"] { color: var(--color-ink); }
 .canal-dato { display: grid; gap: 2px; min-width: 0; }
 .canal-tipo { font-size: var(--text-sm); color: var(--color-muted); }
 .canal-valor { font-weight: 500; font-size: var(--text-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
