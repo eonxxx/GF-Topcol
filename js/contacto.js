@@ -80,7 +80,7 @@
     lineas.push('', aceptacion);
     const texto = lineas.join('\n');
 
-    if (REGISTRO_URL && navigator.sendBeacon) {
+    if (REGISTRO_URL) {
       const registro = {
         ref: ref,
         fecha_navegador: ahora.toISOString(),
@@ -96,7 +96,13 @@
         pagina: location.href.split('#')[0],
         navegador: navigator.userAgent
       };
-      try { navigator.sendBeacon(REGISTRO_URL, new Blob([JSON.stringify(registro)], { type: 'text/plain;charset=utf-8' })); } catch (e) { /* el mensaje igual lleva la aceptación */ }
+      const cuerpo = JSON.stringify(registro);
+      const porBaliza = function () {
+        try { if (navigator.sendBeacon) navigator.sendBeacon(REGISTRO_URL, new Blob([cuerpo], { type: 'text/plain;charset=utf-8' })); } catch (e) { /* el mensaje igual lleva la aceptación */ }
+      };
+      try {
+        fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: cuerpo }).catch(porBaliza);
+      } catch (e) { porBaliza(); }
     }
 
     dialogo.close();

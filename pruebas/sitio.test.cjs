@@ -97,7 +97,7 @@ async function conDialogo(ruta = '') {
   await p.evaluate(() => {
     window.__abiertas = []; window.__beacons = [];
     window.open = (u) => { window.__abiertas.push(u); return {}; };
-    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; };
+    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; }; window.fetch = (u, o) => { window.__beacons.push([u, o.body]); return Promise.resolve(new Response('')); };
   });
   return { p, errores };
 }
@@ -126,7 +126,7 @@ test('con las dos casillas, el mensaje lleva la aceptación y queda el registro'
   await p.evaluate(() => {
     window.__abiertas = []; window.__beacons = [];
     window.open = (u) => { window.__abiertas.push(u); return {}; };
-    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; };
+    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; }; window.fetch = (u, o) => { window.__beacons.push([u, o.body]); return Promise.resolve(new Response('')); };
   });
   // el registro solo se activa si la dirección está configurada; aquí se prueba el armado del mensaje
   await p.locator('.canal [data-contacto="whatsapp"]').click();
@@ -154,7 +154,7 @@ test('el registro se envía con todos los campos cuando está configurado', asyn
     window.GF_REGISTRO_URL = 'https://registro.example/exec';
     window.__abiertas = []; window.__beacons = [];
     window.open = (u) => { window.__abiertas.push(u); return {}; };
-    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; };
+    navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; }; window.fetch = (u, o) => { window.__beacons.push([u, o.body]); return Promise.resolve(new Response('')); };
   });
   await p.goto(srv.url, { waitUntil: 'networkidle' });
   await p.locator('.canal [data-contacto="correo"]').click();
