@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const RAIZ = path.resolve(__dirname, '..');
-const PAGINAS = ['index.html', 'privacidad.html', '404.html'];
+const PAGINAS = ['index.html', 'terminos.html', 'privacidad.html', 'cookies.html', '404.html'];
 const comprobar = process.argv.includes('--comprobar');
 
 const huella = (...archivos) => {
@@ -28,6 +28,7 @@ const hojaNueva = hojaVieja.replace(/@import url\("\.\/(tokens|base)\.css(?:\?v=
 const sellos = {
   'css/tokens.css': () => imports['css/tokens.css'],
   'css/base.css': () => imports['css/base.css'],
+  'js/contacto.js': () => huella('js/contacto.js'),
   'css/sitio.css': () => crypto.createHash('sha256').update(hojaNueva).digest('hex').slice(0, 10),
 };
 const malos = [];

@@ -1,0 +1,53 @@
+<dialog class="dialogo" id="dialogo-contacto" aria-labelledby="dlg-titulo" aria-describedby="dlg-intro">
+  <form class="dlg-form" id="form-contacto" novalidate>
+    <div class="dlg-cabeza">
+      <h2 id="dlg-titulo">Cuéntanos qué necesitas</h2>
+      <button class="dlg-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-intro" id="dlg-intro">Con esto armamos tu mensaje. Solo pedimos lo necesario para cotizar.</p>
+    <div class="dlg-campo">
+      <label for="c-nombre">Tu nombre</label>
+      <input id="c-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+    </div>
+    <div class="dlg-campo">
+      <label for="c-servicio">Servicio</label>
+      <select id="c-servicio" name="servicio" required>
+        <option value="">Elige uno…</option>
+        <option>Levantamiento topográfico</option>
+        <option>Obras civiles</option>
+        <option>Loteo y linderos</option>
+        <option>Curvas de nivel</option>
+        <option>Movimiento de tierras</option>
+        <option>Fotogrametría</option>
+        <option>Otro o no sé cuál</option>
+      </select>
+    </div>
+    <div class="dlg-campo">
+      <label for="c-municipio">Municipio del predio</label>
+      <input id="c-municipio" name="municipio" type="text" autocomplete="off" maxlength="80" placeholder="Municipio y departamento…" required>
+    </div>
+    <div class="dlg-campo">
+      <label for="c-mensaje">Detalles <span class="dlg-opcional">(opcional)</span></label>
+      <textarea id="c-mensaje" name="mensaje" rows="3" maxlength="500" placeholder="Área aproximada, para qué lo necesitas…"></textarea>
+    </div>
+    <fieldset class="dlg-casillas">
+      <legend class="visually-hidden">Aceptación de documentos</legend>
+      <div class="casilla">
+        <input id="c-terminos" name="terminos" type="checkbox" required>
+        <label for="c-terminos">Acepto los</label>
+        <a href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a>
+      </div>
+      <div class="casilla">
+        <input id="c-privacidad" name="privacidad" type="checkbox" required>
+        <label for="c-privacidad">Acepto la</label>
+        <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>
+      </div>
+    </fieldset>
+    <p class="dlg-error" id="dlg-error" role="alert"></p>
+    <p class="dlg-aviso">GF Topografías Colombia usará estos datos solo para responder tu solicitud y cotizar. Puedes conocerlos, corregirlos o pedir que los borremos escribiendo a gftopcol@gmail.com. Guardamos la fecha y la versión de los documentos que aceptas.</p>
+    <div class="dlg-acciones">
+      <button class="boton boton-oro" type="submit" id="dlg-enviar"><svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg><span>Continuar a WhatsApp</span></button>
+      <button class="boton" type="button" data-cerrar>Cancelar</button>
+    </div>
+  </form>
+</dialog>
