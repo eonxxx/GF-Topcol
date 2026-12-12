@@ -1,7 +1,7 @@
 /**
  * GF Topografías Colombia: registro de autorizaciones (Ley 1581 de 2012).
  *
- * Va pegado en Extensiones > Apps Script de una hoja de Google de la cuenta gftopcol@gmail.com.
+ * Va pegado en Extensiones > Apps Script de una hoja de Google de la cuenta que guarda el registro.
  * Cada aceptación del formulario del sitio llega aquí y queda en la pestaña "Registro" con:
  *   - la fecha y hora del servidor de Google (no se puede falsear desde el navegador),
  *   - lo que la persona aceptó (casillas, versiones, texto), su referencia y el canal,

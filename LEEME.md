@@ -36,7 +36,7 @@ Cada aceptación queda guardada de dos formas:
 
 ### Activar la hoja de registro (una sola vez, unos 5 minutos)
 
-1. Entra a Google Drive con **gftopcol@gmail.com** y crea una hoja de cálculo llamada "Registro de autorizaciones".
+1. Entra a Google Drive con la cuenta donde quieras guardar el registro y crea una hoja de cálculo llamada "Registro de autorizaciones". Esa cuenta no se muestra en el sitio.
 2. En la hoja: **Extensiones > Apps Script**. Borra lo que haya y pega todo el contenido de `herramientas/registro-consentimientos.gs`. Guarda.
 3. **Implementar > Nueva implementación > Tipo: Aplicación web**. "Ejecutar como": *Yo*. "Quién tiene acceso": *Cualquier persona*. Implementar y autorizar.
 4. Copia la URL que termina en `/exec` y pégala en `js/contacto.js`, en `const REGISTRO_URL = window.GF_REGISTRO_URL || 'AQUÍ';`. Corre `node herramientas/versionar.cjs` y sube el cambio.
