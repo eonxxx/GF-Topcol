@@ -160,7 +160,7 @@ test('el registro se envía con todos los campos cuando está configurado', asyn
   await p.locator('.canal [data-contacto="correo"]').click();
   assert.equal((await p.locator('#dlg-enviar').textContent()).trim(), 'Continuar al correo');
   await p.fill('#c-nombre', 'Ana');
-  await p.selectOption('#c-servicio', 'Curvas de nivel');
+  await p.selectOption('#c-servicio', 'Levantamiento topográfico');
   await p.fill('#c-municipio', 'Un municipio');
   await p.check('#c-terminos'); await p.check('#c-privacidad');
   await p.evaluate(() => { window.__ir = null; Object.defineProperty(window, 'location', { configurable: true, value: { href: location.href, set href(v) { window.__ir = v; }, get href() { return 'http://local/'; } } }); }).catch(() => {});

@@ -91,9 +91,9 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 
 
 /* servicios y entregables */
-.servicios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--linea-fuerte); }
+.servicios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--linea-fuerte); }
 .servicios li { padding: var(--space-xl) var(--space-xl) var(--space-xl) 0; border-bottom: var(--linea); }
-.servicios li:not(:nth-child(3n+1)) { padding-left: var(--space-xl); border-left: var(--linea); }
+.servicios li:not(:nth-child(4n+1)) { padding-left: var(--space-xl); border-left: var(--linea); }
 .servicios h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: 112%; font-size: var(--text-xl); line-height: 1.15; }
 .servicios p { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 32ch; }
 .entregables { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl); align-items: center; margin-top: var(--space-2xl); padding: var(--space-lg) var(--space-xl); border: var(--linea-fuerte); border-radius: var(--radius-card); background: var(--color-paper-2); }
@@ -197,7 +197,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .seccion-cabeza { gap: var(--space-md); margin-bottom: var(--space-xl); }
   .pie-grilla { gap: var(--space-xl); }
   .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .servicios li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .servicios li:not(:nth-child(4n+1)) { padding-left: 0; border-left: 0; }
   .servicios li:nth-child(even) { padding-left: var(--space-lg); border-left: var(--linea); }
   .servicios li { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
   .entregables { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg); }
