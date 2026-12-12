@@ -47,7 +47,7 @@
   }
 
   function fechaLocal(fecha) {
-    return fecha.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
+    return fecha.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }).replace(/\.$/, '');
   }
 
   form.addEventListener('submit', function (ev) {
