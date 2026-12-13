@@ -1,17 +1,17 @@
 # GF Topografías Colombia: sitio web
 
-Una sola página con estilo técnico de ingeniería: fondo azul noche, líneas finas y el dorado del logo.
+Una sola página con la propuesta B "Terreno": fondo blanco, verdes de terreno, curvas de nivel suaves y tarjetas redondeadas.
 Se publica con GitHub Pages en https://eonxxx.github.io/GF-Topcol/
 
 ## Qué hay
 
-- `index.html`: la página: inicio con el modelo de terreno, servicios y contacto (WhatsApp, correo y, en celular, llamar). En celular hay una barra fija abajo con WhatsApp y Llamar.
+- `index.html`: la página: inicio con curvas de nivel, servicios, entregables y contacto (WhatsApp, correo y, en celular, llamar). En celular hay una barra fija abajo con WhatsApp y Llamar.
 - `terminos.html`, `privacidad.html` y `cookies.html`: documentos legales (versión 1.0 del 11-12-2026). Se generan con `python3 -I herramientas/paginas.py`, que también hace `404.html`. Si cambias un documento, sube la versión ahí y en `js/contacto.js`.
 - `landing/`: solo redirige al inicio (la página vieja ya no existe).
 - `css/`: `tokens.css` (colores, letras, medidas), `base.css` (reglas comunes) y `sitio.css` (la página).
 - La página no usa JavaScript. Los íconos van dibujados dentro del HTML: teléfono, correo y flecha de Lucide (licencia ISC) y el logo de WhatsApp.
-- `fonts/`: Archivo (títulos), IBM Plex Sans (texto) e IBM Plex Mono (medidas), recortadas y servidas desde el sitio (licencia OFL).
-- `herramientas/`: `terreno.py` dibuja el modelo de terreno del inicio, `insertar-terreno.py` lo mete en la página, `og.html` + `og.cjs` hacen la imagen para compartir, `versionar.cjs` sella `?v=` en CSS y JS.
+- `fonts/`: Sora (títulos) e Inter (texto), recortadas y servidas desde el sitio (licencia OFL).
+- `herramientas/`: `paginas.py` genera las páginas legales y la 404, `og.html` + `og.cjs` hacen la imagen para compartir, `versionar.cjs` sella `?v=` en CSS y JS, `registro-consentimientos.gs` es el código de la hoja de registro.
 
 ## Cambiar algo
 

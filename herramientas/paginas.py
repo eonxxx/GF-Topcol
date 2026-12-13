@@ -10,13 +10,13 @@ HEAD = '''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
 <meta name="description" content="{desc}">
-{extra}<meta name="theme-color" content="#05142c">
+{extra}<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{b}favicon.ico" sizes="32x32">
 <link rel="icon" href="{b}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{b}img/apple-touch-icon.png">
 <link rel="manifest" href="{b}site.webmanifest">
-<link rel="preload" href="{b}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{b}fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{b}fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{b}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{b}css/tokens.css" as="style">
 <link rel="preload" href="{b}css/base.css" as="style">
 <script>document.documentElement.classList.add('js');</script>
@@ -89,7 +89,7 @@ TERMINOS = [
  ('contenido', '6. Contenido del sitio', '''
     <p>Los textos son información general sobre nuestros servicios; no son una asesoría técnica, jurídica ni catastral para tu caso. Las ilustraciones son dibujos de referencia y no muestran proyectos reales.</p>'''),
  ('propiedad', '7. Propiedad intelectual', '''
-    <p>El nombre, el logo, los textos y las ilustraciones de este sitio son de GF Topografías Colombia y no se pueden copiar ni usar con fines comerciales sin nuestro permiso. Las fuentes tipográficas (Archivo e IBM Plex) se usan bajo la licencia SIL Open Font License 1.1, y algunos íconos vienen de Lucide (licencia ISC). WhatsApp y Gmail son marcas de sus dueños; solo las mencionamos para indicar cómo contactarnos.</p>'''),
+    <p>El nombre, el logo, los textos y las ilustraciones de este sitio son de GF Topografías Colombia y no se pueden copiar ni usar con fines comerciales sin nuestro permiso. Las fuentes tipográficas (Sora e Inter) se usan bajo la licencia SIL Open Font License 1.1, y algunos íconos vienen de Lucide (licencia ISC). WhatsApp y Gmail son marcas de sus dueños; solo las mencionamos para indicar cómo contactarnos.</p>'''),
  ('terceros', '8. Servicios de terceros', '''
     <p>Cuando eliges WhatsApp o el correo, sales de este sitio y pasas a esos servicios, que tienen sus propios términos y políticas. No controlamos su funcionamiento.</p>'''),
  ('responsabilidad', '9. Disponibilidad y responsabilidad', '''
@@ -195,8 +195,8 @@ ERROR = '''<main id="contenido" class="hoja container">
   <h1>Esta página no existe</h1>
   <p class="lead">La dirección cambió o tiene un error. Vuelve al inicio o escríbenos.</p>
   <div class="acciones">
-    <a class="boton boton-oro" href="/GF-Topcol/">Volver al inicio</a>
-    <a class="boton" href="/GF-Topcol/#cotizar">Ir a contacto</a>
+    <a class="boton boton-verde" href="/GF-Topcol/">Volver al inicio</a>
+    <a class="boton boton-blanco" href="/GF-Topcol/#cotizar">Ir a contacto</a>
   </div>
 </main>'''
 

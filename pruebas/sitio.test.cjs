@@ -24,14 +24,14 @@ test('el inicio carga sin errores, con la letra y el plano', async () => {
   const { p, r, errores } = await pagina();
   assert.equal(r.status(), 200);
   assert.deepEqual(errores, []);
-  assert.equal(await p.evaluate(() => document.fonts.check('600 40px "Archivo"') && document.fonts.check('400 16px "IBM Plex Sans"')), true);
-  assert.equal(await p.locator('.inicio-figura svg.terreno').count(), 1);
+  assert.equal(await p.evaluate(() => document.fonts.check('700 40px "Sora"') && document.fonts.check('400 16px "Inter"')), true);
+  assert.equal(await p.locator('.inicio svg.inicio-curvas').count(), 1);
   await p.close();
 });
 
 test('en celular todo va en una sola columna', async () => {
   const { p } = await pagina('', { viewport: { width: 375, height: 800 } });
-  const columnas = await p.evaluate(() => ['.inicio-grilla', '.seccion-cabeza', '.servicios', '.contacto-grilla', '.pie-grilla']
+  const columnas = await p.evaluate(() => ['.tarjetas', '.contacto', '.pie-grilla']
     .map((s) => [s, getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length]));
   for (const [s, n] of columnas) assert.equal(n, 1, s);
   await p.close();
@@ -41,14 +41,14 @@ test('en computador no se ve "Llamar" ni la barra fija; en celular sí', async (
   const { p } = await pagina();
   assert.equal(await p.locator('a[href^="tel:"].boton:visible').count(), 0);
   assert.equal(await p.locator('.barra-movil').isVisible(), false);
-  assert.equal(await p.locator('.canal a[href^="mailto:gftopcol@gmail.com"]').isVisible(), true);
+  assert.equal(await p.locator('a.canal[href^="mailto:gftopcol@gmail.com"]').isVisible(), true);
   await p.close();
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const m = await ctx.newPage();
   await m.goto(srv.url, { waitUntil: 'networkidle' });
   assert.equal(await m.locator('.barra-movil').isVisible(), true);
   assert.equal(await m.locator('.barra-movil a[href^="tel:"]').isVisible(), true);
-  assert.equal(await m.locator('.canal a[href^="tel:"]').isVisible(), true);
+  assert.equal(await m.locator('a.canal[href^="tel:"]').isVisible(), true);
   const ancho = await m.evaluate(() => document.documentElement.scrollWidth);
   assert.ok(ancho <= 390, `mide ${ancho}px`);
   await ctx.close();
@@ -129,7 +129,7 @@ test('con las dos casillas, el mensaje lleva la aceptación y queda el registro'
     navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; }; window.fetch = (u, o) => { window.__beacons.push([u, o.body]); return Promise.resolve(new Response('')); };
   });
   // el registro solo se activa si la dirección está configurada; aquí se prueba el armado del mensaje
-  await p.locator('.canal [data-contacto="whatsapp"]').click();
+  await p.locator('a.canal[data-contacto="whatsapp"]').click();
   await p.fill('#c-nombre', 'Ana Pérez');
   await p.selectOption('#c-servicio', 'Loteo y linderos');
   await p.fill('#c-municipio', 'Un municipio');
@@ -157,7 +157,7 @@ test('el registro se envía con todos los campos cuando está configurado', asyn
     navigator.sendBeacon = (u, b) => { b.text().then((x) => window.__beacons.push([u, x])); return true; }; window.fetch = (u, o) => { window.__beacons.push([u, o.body]); return Promise.resolve(new Response('')); };
   });
   await p.goto(srv.url, { waitUntil: 'networkidle' });
-  await p.locator('.canal [data-contacto="correo"]').click();
+  await p.locator('a.canal[data-contacto="correo"]').click();
   assert.equal((await p.locator('#dlg-enviar').textContent()).trim(), 'Continuar al correo');
   await p.fill('#c-nombre', 'Ana');
   await p.selectOption('#c-servicio', 'Levantamiento topográfico');
