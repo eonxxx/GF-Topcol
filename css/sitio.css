@@ -56,7 +56,7 @@ h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: -0.02em; line-h
 .inicio-curvas g { fill: none; stroke: var(--color-curva); stroke-width: 1.4; }
 .inicio-texto { position: relative; max-width: 860px; margin: 0 auto; padding: 120px 24px 130px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .pastilla { padding: 8px 16px; border-radius: var(--radius-pill); background: #fff; color: var(--color-accent); font-weight: 600; font-size: 14px; }
-.inicio h1 { font-size: clamp(2.5rem, 6vw, 4.375rem); line-height: 1.05; letter-spacing: var(--tracking-display); max-width: 15ch; }
+.inicio h1 { font-size: clamp(2.5rem, 6vw, 4.375rem); line-height: 1.05; letter-spacing: var(--tracking-display); max-width: 24ch; }
 .inicio .lead { font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.1875rem); line-height: 1.6; color: var(--color-muted); max-width: 40rem; }
 .inicio .acciones { justify-content: center; }
 
